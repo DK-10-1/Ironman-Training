@@ -1,0 +1,60 @@
+name: Sync Training Data from Intervals.icu
+
+on:
+  schedule:
+    - cron: '0 */6 * * *' # Runs automatically every 6 hours
+  workflow_dispatch:       # Lets you trigger a sync manually anytime
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch and sanitize last 28 days
+        env:
+          ATHLETE_ID: ${{ secrets.INTERVALS_ATHLETE_ID }}
+          API_KEY: ${{ secrets.INTERVALS_API_KEY }}
+        run: |
+          mkdir -p data
+          NEWEST=$(date -u +%Y-%m-%d)
+          OLDEST=$(date -u -d "28 days ago" +%Y-%m-%d)
+
+          # Fetch activities and keep ONLY safe summary fields (strips GPS/location)
+          curl -s -u "API_KEY:${API_KEY}" \
+            "https://intervals.icu/api/v1/athlete/${ATHLETE_ID}/activities?oldest=${OLDEST}&newest=${NEWEST}" \
+            | jq '[.[] | {
+                date: (.start_date_local // "" | .[0:10]),
+                type: .type,
+                name: .name,
+                minutes: ((.moving_time // 0) / 60 | round),
+                distance_km: (((.distance // 0) / 1000) * 100 | round / 100),
+                avg_hr: .average_heartrate,
+                avg_watts: .icu_average_watts,
+                load: .icu_training_load
+              }]' > data/activities.json
+
+          # Fetch wellness (weight, CTL, ATL, resting HR)
+          curl -s -u "API_KEY:${API_KEY}" \
+            "https://intervals.icu/api/v1/athlete/${ATHLETE_ID}/wellness?oldest=${OLDEST}&newest=${NEWEST}" \
+            | jq '[.[] | {
+                date: .id,
+                weight: .weight,
+                resting_hr: .restingHR,
+                ctl: .ctl,
+                atl: .atl
+              }]' > data/wellness.json
+
+          echo "{\"updated_at\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}" > data/meta.json
+
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --staged --quiet || git commit -m "Update training data"
+          git push
