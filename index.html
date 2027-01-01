@@ -1,2692 +1,388 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head><script type='text/javascript' nonce='qZTnI7DUXHj0kA2t+T+rlg==' src='https://contribution.usercontent.google.com/eE3c0a1Wx9GLA0aiznQ9WsLa49t2AqKt4-q_SiZk0u4WJ8ddGFm2bLhe5YVFoVd0VXGGgNpa3TKNJrpA6D5mIHpnwv-6zA9PhesKR5do3Jm-1q2si76QQrg63yGBCCUoGujaj8BM57s_8YLhmYg6tkZdLHJFzyMp7Ev6yh2W6oY4bOGsv7b33k6J_FG1dR5-ehIfPJc91q8GWoQy7AIBCD1mguaYSz-enuiZh4J-SrINN6DSVEufZEL9N8yKRgYOw1jfbTUmTkW1DILUGAIwVnSq57FNB1o_m9DHKqq6whpKRuhpjLAX7eTTjXMu7iRr4YpQMWr4xBV6y8QrVnF_jVu95sTH8Td-q8NvvxdZyA-_OoMTRocESnboBylONzXKd4vlRrSuXsflCTqOxBG2vU9bTscntf2MzYyM4OJKsyn5dgJOtfqjwrytsbiOmv19lKS7B_Y6CBUcpJauLwqQ0vdmhZoyUSZq0piSZZuU61vkQUo7xU_RpqNAV0gKYX1cqOEhzJm52TYEOQHTxcVVVSYR-XLtyIJz2fm5PUfU3-VUn8LqOsu2RNAvzEXgx_Er_ZAL0W__uSPTn58jtzgidiCnYvAx0_TGxTYZCrAsXBmtyktFtdnsHygusDu4eiOsdHk3fZjjlsTSmWmgbwN9MONmYvjHS4Ut4yd-wu6hMk_mV2_bikwDlv2-Og9gYtcug3RKD8__VQTsnoXf0g'></script>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Ironman Taupō 2028 — Training & Recomp OS</title>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d4ed8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>Ironman Taupō 2028 — Tracker</title>
   <style>
     :root {
-      --bg: #F8FAFC;
-      --surface: #FFFFFF;
-      --surface-subtle: #F1F5F9;
-      --border: #E2E8F0;
-      --border-strong: #CBD5E1;
-      --text-main: #0F172A;
-      --text-secondary: #475569;
-      --text-muted: #64748B;
-
-      --primary: #1D4ED8;
-      --primary-hover: #1E40AF;
-      --primary-soft: #EFF6FF;
-      --primary-border: #BFDBFE;
-
-      --swim-fg: #0E7490;
-      --swim-bg: #ECFEFF;
-      --swim-bd: #A5F3FC;
-
-      --bike-fg: #1D4ED8;
-      --bike-bg: #EFF6FF;
-      --bike-bd: #BFDBFE;
-
-      --run-fg: #047857;
-      --run-bg: #ECFDF5;
-      --run-bd: #A7F3D0;
-
-      --gym-fg: #6D28D9;
-      --gym-bg: #F5F3FF;
-      --gym-bd: #DDD6FE;
-
-      --mob-fg: #B45309;
-      --mob-bg: #FFFBEB;
-      --mob-bd: #FDE68A;
-
-      --rest-fg: #475569;
-      --rest-bg: #F1F5F9;
-      --rest-bd: #CBD5E1;
-
-      --success: #059669;
-      --success-bg: #ECFDF5;
-      --warning: #D97706;
-      --warning-bg: #FFFBEB;
-      --danger: #DC2626;
-      --danger-bg: #FEF2F2;
-
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #1d4ed8;
+      --bike: #fef9c3;
+      --run: #dcfce7;
+      --swim: #dbeafe;
+      --gym: #ffedd5;
+      --box: #ffe4e6;
+      --golf: #ccfbf1;
+      --sauna: #f3e8ff;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
     }
-
-    .tabular { font-variant-numeric: tabular-nums; }
-
-    /* Top Header */
-    .topbar {
+    header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
+      z-index: 10;
+      background: var(--card);
       border-bottom: 1px solid var(--border);
-    }
-
-    .topbar-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #FFFFFF;
-      font-weight: 800;
-      font-size: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      letter-spacing: -0.02em;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text-main);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-secondary);
-      font-weight: 500;
-    }
-
-    .top-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .segmented {
-      display: inline-flex;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-    }
-
-    .segmented button {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .segmented button.active {
-      background: var(--surface);
-      color: var(--primary);
-      box-shadow: var(--shadow-sm);
-    }
-
-    /* Navigation Tabs */
-    .nav-wrap {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-tabs {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 20px;
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .nav-tabs::-webkit-scrollbar { display: none; }
-
-    .nav-tab {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 14px;
-      font-weight: 700;
       padding: 14px 16px;
-      cursor: pointer;
-      border-bottom: 3px solid transparent;
-      white-space: nowrap;
-      transition: color 0.15s, border-color 0.15s;
     }
-
-    .nav-tab:hover { color: var(--text-main); }
-
-    .nav-tab.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-    }
-
-    /* Layout Container */
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 24px 20px 64px;
-    }
-
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    /* Cards & Surfaces */
-    .card {
-      background: var(--surface);
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 18px; }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    button {
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
     }
-
-    .card-header {
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    main { max-width: 960px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 22px; font-weight: 700; margin-top: 4px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .session {
       display: flex;
       align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-top: 8px;
     }
-
-    .card-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text-main);
-      letter-spacing: -0.01em;
-    }
-
-    .card-subtitle {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    /* KPI Strip */
-    .kpi-grid {
+    .tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(15,23,42,.12); white-space: nowrap; }
+    .t-Bike { background: var(--bike); }
+    .t-Run { background: var(--run); }
+    .t-Swim { background: var(--swim); }
+    .t-Gym { background: var(--gym); }
+    .t-Boxing { background: var(--box); }
+    .t-Golf { background: var(--golf); }
+    .t-Sauna { background: var(--sauna); }
+    .day-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .pill { padding: 7px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); font-size: 13px; white-space: nowrap; }
+    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .row { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .row:last-child { border-bottom: 0; }
+    textarea { width: 100%; min-height: 220px; border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .kpi-label {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .kpi-value {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--text-main);
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-
-    .kpi-meta {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 6px;
-      font-weight: 500;
-    }
-
-    /* Progress Bar */
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: var(--surface-subtle);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--primary);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    .progress-fill.green { background: var(--success); }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
       gap: 6px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text-main);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 14px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn:hover:not(:disabled) {
-      background: var(--surface-subtle);
-      border-color: #94A3B8;
-    }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #FFFFFF;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-      border-color: var(--primary-hover);
-    }
-
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 12px;
-    }
-
-    /* Badges */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      border: 1px solid transparent;
-      white-space: nowrap;
-    }
-
-    .badge-swim { color: var(--swim-fg); background: var(--swim-bg); border-color: var(--swim-bd); }
-    .badge-bike { color: var(--bike-fg); background: var(--bike-bg); border-color: var(--bike-bd); }
-    .badge-run  { color: var(--run-fg);  background: var(--run-bg);  border-color: var(--run-bd); }
-    .badge-gym  { color: var(--gym-fg);  background: var(--gym-bg);  border-color: var(--gym-bd); }
-    .badge-mob  { color: var(--mob-fg);  background: var(--mob-bg);  border-color: var(--mob-bd); }
-    .badge-rest { color: var(--rest-fg); background: var(--rest-bg); border-color: var(--rest-bd); }
-    .badge-deload { color: #92400E; background: #FEF3C7; border-color: #FCD34D; }
-    .badge-race { color: #991B1B; background: #FEE2E2; border-color: #FCA5A5; }
-    .badge-sync { color: #065F46; background: #D1FAE5; border-color: #6EE7B7; }
-
-    /* Week Navigator Bar */
-    .week-nav-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .week-nav-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .week-info-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .week-info-title h2 {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--text-main);
-      letter-spacing: -0.02em;
-    }
-
-    .week-info-meta {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-top: 4px;
-    }
-
-    .week-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    select, input[type="text"], input[type="number"], input[type="password"], input[type="date"], textarea {
-      font-family: inherit;
-      font-size: 13px;
-      color: var(--text-main);
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      padding: 8px 11px;
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-
-    select:focus, input:focus, textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
-    }
-
-    .week-select {
-      max-width: 280px;
-      font-weight: 600;
-    }
-
-    .week-focus-banner {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-
-    /* Day Cards */
-    .days-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .day-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      transition: border-color 0.15s;
-    }
-
-    .day-card.today-card {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 1px var(--primary-border), var(--shadow-sm);
-    }
-
-    .day-header {
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
-      user-select: none;
-      background: var(--surface);
-    }
-
-    .day-header:hover {
-      background: #FAFCFF;
-    }
-
-    .day-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .day-date-box {
-      min-width: 96px;
-    }
-
-    .day-name {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .today-pill {
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: var(--primary);
-      color: #FFFFFF;
-    }
-
-    .day-date-str {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .day-pills {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .day-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-shrink: 0;
-    }
-
-    .day-hours {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-
-    .day-done-count {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--surface-subtle);
-      color: var(--text-secondary);
-    }
-
-    .day-done-count.all-done {
-      background: var(--success-bg);
-      color: var(--success);
-    }
-
-    .chevron {
-      font-size: 12px;
-      color: var(--text-muted);
-      transition: transform 0.2s ease;
-    }
-
-    .day-card.open .chevron {
-      transform: rotate(180deg);
-    }
-
-    .day-body {
-      display: none;
-      border-top: 1px solid var(--border);
-      padding: 14px 18px 18px;
-      background: #FCFDFE;
-    }
-
-    .day-card.open .day-body {
-      display: block;
-    }
-
-    /* Session Row */
-    .session-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .session-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 12px 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      transition: background 0.15s, border-color 0.15s;
-    }
-
-    .session-item.completed {
-      background: #F8FAFC;
-      border-color: #CBD5E1;
-    }
-
-    .session-item.completed .session-title {
-      text-decoration: line-through;
-      color: var(--text-muted);
-    }
-
-    .session-check {
-      width: 20px;
-      height: 20px;
-      margin-top: 2px;
-      accent-color: var(--primary);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .session-content {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .session-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 4px;
-    }
-
-    .session-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .session-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .session-dur {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      background: var(--surface-subtle);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-
-    .session-desc {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    .telemetry-strip {
-      margin-top: 8px;
-      padding: 7px 10px;
-      border-radius: 6px;
-      background: var(--success-bg);
-      border: 1px solid #A7F3D0;
-      font-size: 12px;
-      font-weight: 600;
-      color: #065F46;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .day-note-box {
-      margin-top: 12px;
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .day-note-box input {
-      width: 100%;
-      font-size: 12px;
-      background: var(--surface);
-    }
-
-    /* Two-column / Grid Layouts */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    /* Gym Table */
-    .gym-day-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th {
-      text-align: left;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      padding: 10px 10px;
-      border-bottom: 2px solid var(--border);
-      background: var(--surface-subtle);
-    }
-
-    td {
-      padding: 11px 10px;
-      border-bottom: 1px solid var(--border);
-      color: var(--text-main);
-      vertical-align: middle;
-    }
-
-    tr:last-child td { border-bottom: none; }
-
-    .ex-name { font-weight: 700; color: var(--text-main); }
-    .ex-cue { font-size: 12px; color: var(--text-secondary); display: block; margin-top: 2px; }
-
-    .log-input {
-      width: 88px;
-      padding: 5px 8px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    /* Timer Box */
-    .timer-display {
-      font-size: 46px;
-      font-weight: 800;
-      color: var(--text-main);
-      letter-spacing: -0.03em;
-      text-align: center;
-      padding: 14px 0;
-    }
-
-    .timer-presets {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-bottom: 14px;
-    }
-
-    .timer-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    .mobility-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .mobility-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--surface-subtle);
-    }
-
-    .mobility-item strong { font-size: 13px; color: var(--text-main); display: block; }
-    .mobility-item span { font-size: 12px; color: var(--text-secondary); }
-
-    /* Nutrition Cards */
-    .macro-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .macro-kcal {
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .macro-bars {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .macro-pill {
-      padding: 8px;
-      border-radius: 8px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .macro-pill-val {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .macro-pill-lbl {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-
-    /* Weight Chart */
-    .chart-box {
-      width: 100%;
-      background: #FCFDFE;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      margin-top: 14px;
-    }
-
-    .form-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: flex-end;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      flex: 1;
-      min-width: 140px;
-    }
-
-    .field label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-
-    .status-msg {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      font-weight: 600;
-      display: none;
-    }
-
-    .status-msg.ok {
-      display: block;
-      background: var(--success-bg);
-      color: #065F46;
-      border: 1px solid #A7F3D0;
-    }
-
-    .status-msg.err {
-      display: block;
-      background: var(--danger-bg);
-      color: #991B1B;
-      border: 1px solid #FECACA;
-    }
-
-    .status-msg.info {
-      display: block;
-      background: var(--primary-soft);
-      color: #1E40AF;
-      border: 1px solid var(--primary-border);
-    }
-
-    .dropzone {
-      border: 2px dashed var(--border-strong);
-      border-radius: var(--radius-md);
-      padding: 22px;
-      text-align: center;
-      background: var(--surface-subtle);
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-    }
-
-    .dropzone:hover, .dropzone.dragover {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .section-gap { margin-top: 20px; }
-
-    /* Responsive */
-    @media (max-width: 900px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .grid-3 { grid-template-columns: 1fr; }
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 600px) {
-      .topbar-inner { padding: 10px 14px; }
-      .container { padding: 16px 14px 48px; }
-      .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .kpi-value { font-size: 20px; }
-      .day-header { padding: 12px 14px; }
-      .day-body { padding: 12px 14px; }
-      .week-select { max-width: 100%; width: 100%; }
-    }
+      z-index: 20;
+    }
+    nav button { border: 0; background: transparent; padding: 8px 4px; border-radius: 10px; font-size: 12px; }
+    nav button.active { background: #eff6ff; color: var(--accent); }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-
-  <!-- Top Header -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-mark">IM</div>
-        <div>
-          <div class="brand-title">Ironman Taupō 2028</div>
-          <div class="brand-sub">3-Day Gym Split • 10–12h/wk • 86 kg → 70 kg Recomp</div>
-        </div>
+  <header>
+    <div class="topbar">
+      <div>
+        <h1>Ironman Taupō 2028</h1>
+        <div class="sub" id="syncStatus">Loading synced data...</div>
       </div>
-
-      <div class="top-controls">
-        <div class="segmented" role="group" aria-label="Race Distance Mode">
-          <button id="mode703" type="button" onclick="setRaceMode(&#39;70.3&#39;)">70.3 Sub-5:00</button>
-          <button id="mode1406" type="button" onclick="setRaceMode(&#39;140.6&#39;)">140.6 Full IM</button>
-        </div>
-        <button class="btn btn-sm" type="button" onclick="switchTab(&#39;sync&#39;)">Sync Devices</button>
-      </div>
+      <button class="primary" id="refreshBtn" type="button">Reload JSON</button>
     </div>
   </header>
 
-  <!-- Primary Navigation -->
-  <nav class="nav-wrap" aria-label="Main sections">
-    <div class="nav-tabs">
-      <button class="nav-tab active" data-tab="schedule" onclick="switchTab(&#39;schedule&#39;)">Weekly Schedule</button>
-      <button class="nav-tab" data-tab="gym" onclick="switchTab(&#39;gym&#39;)">3-Day Gym &amp; Mobility</button>
-      <button class="nav-tab" data-tab="recomp" onclick="switchTab(&#39;recomp&#39;)">Recomp &amp; Fuel</button>
-      <button class="nav-tab" data-tab="sync" onclick="switchTab(&#39;sync&#39;)">Sync &amp; Zones</button>
-    </div>
-  </nav>
-
-  <main class="container">
-
-    <!-- ==================== TAB 1: WEEKLY SCHEDULE ==================== -->
-    <section id="tab-schedule" class="tab-panel active">
-
-      <!-- KPI Summary Strip -->
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">Countdown to Taupō</div>
-          <div class="kpi-value tabular" id="kpiCountdown">—</div>
-          <div class="kpi-meta">Race Day: Sat, 4 Mar 2028</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Week Volume</div>
-          <div class="kpi-value tabular" id="kpiWeekHours">—</div>
-          <div class="progress-track"><div class="progress-fill" id="kpiWeekBar" style="width:0%"></div></div>
-          <div class="kpi-meta tabular" id="kpiWeekDone">0 / 0 sessions complete</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Body Recomp</div>
-          <div class="kpi-value tabular" id="kpiWeight">86.0 kg</div>
-          <div class="progress-track"><div class="progress-fill green" id="kpiWeightBar" style="width:0%"></div></div>
-          <div class="kpi-meta tabular" id="kpiWeightMeta">16.0 kg to 70.0 kg target</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Readiness (ICU Sync)</div>
-          <div class="kpi-value tabular" id="kpiReadiness">Ready</div>
-          <div class="kpi-meta tabular" id="kpiReadinessMeta">Connect Garmin / Intervals.icu</div>
-        </div>
+  <main>
+    <section class="kpis">
+      <div class="card">
+        <div class="kpi-label">Countdown</div>
+        <div class="kpi-val" id="countdown">--</div>
+        <div class="kpi-sub">Race Day: Sat, 4 Mar 2028</div>
       </div>
-
-      <!-- 68-Week Navigator -->
-      <div class="week-nav-card">
-        <div class="week-nav-top">
-          <div>
-            <div class="week-info-title">
-              <h2 class="tabular" id="weekTitle">Week 1 of 68</h2>
-              <span class="badge badge-bike" id="weekPhaseBadge">Base &amp; Recomp</span>
-              <span class="badge badge-deload" id="weekSpecialBadge" style="display:none;">Deload Week</span>
-            </div>
-            <div class="week-info-meta tabular" id="weekDateRange">16 Nov – 22 Nov 2026</div>
-          </div>
-
-          <div class="week-controls">
-            <button class="btn" id="btnPrevWeek" type="button" onclick="changeWeek(-1)">← Prev</button>
-            <button class="btn" type="button" onclick="goToCurrentWeek()">Today</button>
-            <button class="btn" id="btnNextWeek" type="button" onclick="changeWeek(1)">Next →</button>
-            <select id="weekSelector" class="week-select tabular" aria-label="Select Training Week" onchange="selectWeek(Number(this.value))"></select>
-          </div>
-        </div>
-
-        <div class="week-focus-banner">
-          <div id="weekFocusText">Focus: Build aerobic consistency, lock in 3-day gym routine (Mon/Wed/Thu), and maintain weekday fat-loss deficit.</div>
-          <div style="display:flex; gap:8px; align-items:center;">
-            <button class="btn btn-sm" type="button" onclick="toggleAllDays(true)">Expand All</button>
-            <button class="btn btn-sm" type="button" onclick="toggleAllDays(false)">Collapse All</button>
-          </div>
-        </div>
+      <div class="card">
+        <div class="kpi-label">Last 7d Volume</div>
+        <div class="kpi-val" id="weekVol">--</div>
+        <div class="kpi-sub" id="weekCount">0 synced sessions</div>
       </div>
-
-      <!-- 7-Day Schedule List -->
-      <div class="days-list" id="daysContainer"></div>
-    </section>
-
-    <!-- ==================== TAB 2: 3-DAY GYM & MOBILITY ==================== -->
-    <section id="tab-gym" class="tab-panel">
-      <div class="card" style="margin-bottom: 18px;">
-        <div class="card-header" style="margin-bottom: 8px;">
-          <div>
-            <div class="card-title">Strict 3-Day Hybrid Strength Split (Mon / Wed / Thu)</div>
-            <div class="card-subtitle">Designed to protect your Saturday Long Ride &amp; Sunday Long Run while building lean muscle and swim-ready lats during your cut.</div>
-          </div>
-          <span class="badge badge-gym">Fri = 100% Lift-Free (48h+ Leg Recovery)</span>
-        </div>
-        <p style="font-size:13px; color:var(--text-secondary);">
-          <strong>Execution Rule:</strong> Stop lower-body sets at <strong>RPE 7.5–8</strong> (2 reps in reserve) so you stimulate strength and tendon stiffness without crippling soreness. Push upper-body sets to <strong>RPE 8–9</strong>. On every 4th week (Deload), drop 1 working set per exercise. Your logged weights save automatically in your browser.
-        </p>
+      <div class="card">
+        <div class="kpi-label">Fitness / Form</div>
+        <div class="kpi-val" id="ctlVal">--</div>
+        <div class="kpi-sub" id="tsbVal">ATL -- · TSB --</div>
       </div>
-
-      <div id="gymSplitContainer"></div>
-
-      <!-- Mobility + Interactive Timer -->
-      <div class="grid-2 section-gap">
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Daily 15-Minute Triathlete Mobility</div>
-              <div class="card-subtitle">Opens aero hip flexors, ankles for running, and overhead shoulders for 2027 swimming.</div>
-            </div>
-            <span class="badge badge-mob">Daily • 15 min</span>
-          </div>
-
-          <div class="mobility-list">
-            <div class="mobility-item">
-              <div><strong>1. Couch Stretch (Hip Flexors)</strong><span>90 sec / side — Squeeze glute, tall torso</span></div>
-              <button class="btn btn-sm" onclick="startPresetTimer(90, &#39;Couch Stretch&#39;)">90s</button>
-            </div>
-            <div class="mobility-item">
-              <div><strong>2. Thoracic Open Books</strong><span>60 sec / side — Aero neck &amp; upper-back relief</span></div>
-              <button class="btn btn-sm" onclick="startPresetTimer(60, &#39;Thoracic Open Books&#39;)">60s</button>
-            </div>
-            <div class="mobility-item">
-              <div><strong>3. 90/90 Hip Switches</strong><span>90 sec total — Controlled internal/external rotation</span></div>
-              <button class="btn btn-sm" onclick="startPresetTimer(90, &#39;90/90 Hip Switches&#39;)">90s</button>
-            </div>
-            <div class="mobility-item">
-              <div><strong>4. Half-Kneeling Ankle Dorsiflexion</strong><span>60 sec / side — Knee over toes, heel planted</span></div>
-              <button class="btn btn-sm" onclick="startPresetTimer(60, &#39;Ankle Dorsiflexion&#39;)">60s</button>
-            </div>
-            <div class="mobility-item">
-              <div><strong>5. Scapular Wall Slides</strong><span>60 sec — Prepares overhead swim catch posture</span></div>
-              <button class="btn btn-sm" onclick="startPresetTimer(60, &#39;Scapular Wall Slides&#39;)">60s</button>
-            </div>
-            <div class="mobility-item">
-              <div><strong>6. Passive Bar Dead Hang</strong><span>45–60 sec — Decompresses spine &amp; lats</span></div>
-              <button class="btn btn-sm" onclick="startPresetTimer(45, &#39;Dead Hang&#39;)">45s</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Mobility &amp; Gym Rest Timer</div>
-              <div class="card-subtitle" id="timerLabel">Ready — Select a preset or press Start</div>
-            </div>
-            <span class="badge badge-rest">Audio Chime On</span>
-          </div>
-
-          <div class="timer-display tabular" id="timerDisplay">15:00</div>
-
-          <div class="timer-presets">
-            <button class="btn btn-sm" onclick="setTimer(900, &#39;Full Mobility Routine&#39;)">15:00 Routine</button>
-            <button class="btn btn-sm" onclick="setTimer(90, &#39;Stretch / Rest&#39;)">90s</button>
-            <button class="btn btn-sm" onclick="setTimer(60, &#39;Drill / Rest&#39;)">60s</button>
-            <button class="btn btn-sm" onclick="setTimer(45, &#39;Dead Hang&#39;)">45s</button>
-            <button class="btn btn-sm" onclick="setTimer(120, &#39;Heavy Lift Rest&#39;)">120s Rest</button>
-          </div>
-
-          <div class="timer-actions">
-            <button class="btn btn-primary" id="btnTimerToggle" onclick="toggleTimer()">Start Timer</button>
-            <button class="btn" onclick="resetTimer()">Reset</button>
-          </div>
-
-          <div style="margin-top:20px; padding:12px 14px; background:var(--surface-subtle); border:1px solid var(--border); border-radius:8px; font-size:12px; color:var(--text-secondary);">
-            <strong>Tendon Armor Reminder:</strong> Never skip <strong>Seated Bent-Knee Soleus Raises</strong> and <strong>Tibialis Raises</strong> on Mondays. As you increase running volume toward Taupō, strong calves and soleus muscles absorb up to 7× bodyweight per stride.
-          </div>
-        </div>
+      <div class="card">
+        <div class="kpi-label">Weight</div>
+        <div class="kpi-val" id="weightVal">Manual</div>
+        <div class="kpi-sub">Target: &le;70.0 kg</div>
       </div>
     </section>
 
-    <!-- ==================== TAB 3: RECOMP & FUEL ==================== -->
-    <section id="tab-recomp" class="tab-panel">
-      <div class="grid-2">
-        <!-- Weight Logger & Progress -->
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Body Weight Tracker (86.0 kg → 70.0 kg)</div>
-              <div class="card-subtitle">Target rate: 0.4–0.6 kg/week to maximize fat loss while preserving muscle &amp; power.</div>
-            </div>
-            <span class="badge badge-run" id="recompRemainingBadge">16.0 kg to go</span>
-          </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label for="weightDate">Date</label>
-              <input type="date" id="weightDate"/>
-            </div>
-            <div class="field">
-              <label for="weightVal">Morning Weight (kg)</label>
-              <input type="number" id="weightVal" step="0.1" min="45" max="150" placeholder="e.g. 85.4"/>
-            </div>
-            <button class="btn btn-primary" type="button" onclick="logWeight()">Log Weight</button>
-          </div>
-
-          <div class="chart-box">
-            <svg id="weightChart" viewbox="0 0 520 200" width="100%" height="200" role="img" aria-label="Weight progress chart"></svg>
-          </div>
-
-          <div class="table-wrap" style="margin-top:14px; max-height:190px; overflow-y:auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Weight</th>
-                  <th>Change</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody id="weightHistoryBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Fueling Principles -->
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Periodized Carb-Cycling Protocol</div>
-              <div class="card-subtitle">Create your fat-loss deficit on low/moderate weekdays — never under-fuel Saturday's Long Ride or Sunday's Long Run.</div>
-            </div>
-          </div>
-
-          <div style="display:flex; flex-direction:column; gap:12px;">
-            <div class="macro-card">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <strong style="font-size:14px;">Weekday Deficit Days (Mon, Tue, Thu, Fri)</strong>
-                <span class="badge badge-run">~550 kcal Deficit</span>
-              </div>
-              <div class="macro-kcal tabular">2,150 kcal</div>
-              <div class="macro-bars tabular">
-                <div class="macro-pill"><div class="macro-pill-val">185g</div><div class="macro-pill-lbl">Protein</div></div>
-                <div class="macro-pill"><div class="macro-pill-val">185g</div><div class="macro-pill-lbl">Carbs</div></div>
-                <div class="macro-pill"><div class="macro-pill-val">70g</div><div class="macro-pill-lbl">Fats</div></div>
-              </div>
-            </div>
-
-            <div class="macro-card">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <strong style="font-size:14px;">Midweek Quality Day (Wednesday)</strong>
-                <span class="badge badge-bike">Sweet-Spot + Upper</span>
-              </div>
-              <div class="macro-kcal tabular">2,380 kcal</div>
-              <div class="macro-bars tabular">
-                <div class="macro-pill"><div class="macro-pill-val">185g</div><div class="macro-pill-lbl">Protein</div></div>
-                <div class="macro-pill"><div class="macro-pill-val">245g</div><div class="macro-pill-lbl">Carbs</div></div>
-                <div class="macro-pill"><div class="macro-pill-val">68g</div><div class="macro-pill-lbl">Fats</div></div>
-              </div>
-            </div>
-
-            <div class="macro-card">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <strong style="font-size:14px;">Weekend Endurance Days (Sat &amp; Sun)</strong>
-                <span class="badge badge-mob">Performance Fuel</span>
-              </div>
-              <div class="macro-kcal tabular">2,900 kcal</div>
-              <div class="macro-bars tabular">
-                <div class="macro-pill"><div class="macro-pill-val">185g</div><div class="macro-pill-lbl">Protein</div></div>
-                <div class="macro-pill"><div class="macro-pill-val">385g</div><div class="macro-pill-lbl">Carbs</div></div>
-                <div class="macro-pill"><div class="macro-pill-val">65g</div><div class="macro-pill-lbl">Fats</div></div>
-              </div>
-              <div style="font-size:12px; color:var(--text-secondary);">
-                <strong>Intra-Session Fuel:</strong> Add <strong>60–90g carbs/hr</strong> + <strong>750mg sodium/hr</strong> during Saturday rides &gt;90 min and Sunday runs &gt;75 min to train your gut for Taupō.
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <section id="tab-today" class="card">
+      <div class="day-pills" id="dayPills"></div>
+      <div id="todayList"></div>
     </section>
 
-    <!-- ==================== TAB 4: SYNC & ZONES ==================== -->
-    <section id="tab-sync" class="tab-panel">
-
-      <!-- Free Telemetry Sync Hub -->
-      <div class="grid-2">
-        <!-- Intervals.icu Free API -->
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Intervals.icu Live Sync (Free — Recommended)</div>
-              <div class="card-subtitle">Garmin Connect &amp; Strava auto-sync to Intervals.icu for free. Connect here to pull workouts, weight, and Fitness/Form (CTL/TSB) straight into your schedule.</div>
-            </div>
-            <span class="badge badge-sync">$0 Subscription</span>
-          </div>
-
-          <div class="form-row" style="margin-bottom:12px;">
-            <div class="field">
-              <label for="icuAthleteId">Athlete ID (e.g. i123456 or 0)</label>
-              <input type="text" id="icuAthleteId" placeholder="i123456"/>
-            </div>
-            <div class="field">
-              <label for="icuApiKey">Intervals.icu API Key</label>
-              <input type="password" id="icuApiKey" placeholder="Settings → Developer Settings"/>
-            </div>
-          </div>
-
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-primary" type="button" onclick="syncIntervalsIcu()">Sync Intervals.icu</button>
-            <button class="btn" type="button" onclick="simulateDemoSync()">Preview Demo Sync</button>
-            <button class="btn" type="button" onclick="clearSyncedData()">Clear Synced</button>
-          </div>
-          <div id="icuStatus" class="status-msg"></div>
-        </div>
-
-        <!-- Strava Direct Free API + Garmin CSV -->
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Garmin CSV Import &amp; Direct Strava API</div>
-              <div class="card-subtitle">Drag in a Garmin Connect <code>Activities.csv</code> export anytime, or use personal free Strava API v3 tokens.</div>
-            </div>
-          </div>
-
-          <div class="dropzone" id="garminDropzone" onclick="document.getElementById(&#39;garminFileInput&#39;).click()">
-            <strong style="font-size:14px; color:var(--text-main); display:block; margin-bottom:4px;">Drop Garmin Connect Activities.csv here</strong>
-            <span style="font-size:12px; color:var(--text-secondary);">or click to browse (Garmin Connect Web → Activities → Export CSV)</span>
-            <input type="file" id="garminFileInput" accept=".csv,.json" style="display:none;" onchange="handleGarminFile(this.files[0])"/>
-          </div>
-
-          <details style="margin-top:14px;">
-            <summary style="font-size:13px; font-weight:700; color:var(--primary); cursor:pointer;">Optional: Direct Strava Free API v3 Credentials</summary>
-            <div class="form-row" style="margin-top:10px;">
-              <div class="field">
-                <label for="stravaClientId">Client ID</label>
-                <input type="text" id="stravaClientId" placeholder="12345"/>
-              </div>
-              <div class="field">
-                <label for="stravaClientSecret">Client Secret</label>
-                <input type="password" id="stravaClientSecret" placeholder="Secret"/>
-              </div>
-              <div class="field">
-                <label for="stravaRefreshToken">Refresh Token</label>
-                <input type="password" id="stravaRefreshToken" placeholder="Refresh token"/>
-              </div>
-            </div>
-            <button class="btn btn-sm" style="margin-top:10px;" type="button" onclick="syncStravaDirect()">Sync Strava API</button>
-          </details>
-
-          <div id="garminStatus" class="status-msg"></div>
-        </div>
-      </div>
-
-      <!-- Training Zone Calculator -->
-      <div class="card section-gap">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Training Zones Calculator (Bike Power, Run Pace &amp; Heart Rate)</div>
-            <div class="card-subtitle">Update your latest threshold numbers as your fitness rises and weight drops.</div>
-          </div>
-          <button class="btn btn-primary btn-sm" type="button" onclick="saveAndRenderZones()">Recalculate Zones</button>
-        </div>
-
-        <div class="form-row" style="margin-bottom:18px;">
-          <div class="field">
-            <label for="zFtp">Bike FTP (Watts)</label>
-            <input type="number" id="zFtp" value="230" min="80" max="500"/>
-          </div>
-          <div class="field">
-            <label for="zRunPace">Run Threshold Pace (mm:ss /km)</label>
-            <input type="text" id="zRunPace" value="4:45" placeholder="4:45"/>
-          </div>
-          <div class="field">
-            <label for="zMaxHr">Max HR (bpm)</label>
-            <input type="number" id="zMaxHr" value="192" min="140" max="225"/>
-          </div>
-          <div class="field">
-            <label for="zRestHr">Resting HR (bpm)</label>
-            <input type="number" id="zRestHr" value="54" min="32" max="100"/>
-          </div>
-        </div>
-
-        <div class="grid-3">
-          <div>
-            <h4 style="font-size:13px; font-weight:800; margin-bottom:8px; color:var(--bike-fg);">Bike Power Zones (Watts)</h4>
-            <div class="table-wrap"><table><tbody id="bikeZonesBody" class="tabular"></tbody></table></div>
-          </div>
-          <div>
-            <h4 style="font-size:13px; font-weight:800; margin-bottom:8px; color:var(--run-fg);">Run Pace Zones (min/km)</h4>
-            <div class="table-wrap"><table><tbody id="runZonesBody" class="tabular"></tbody></table></div>
-          </div>
-          <div>
-            <h4 style="font-size:13px; font-weight:800; margin-bottom:8px; color:var(--gym-fg);">Heart Rate Zones (Karvonen)</h4>
-            <div class="table-wrap"><table><tbody id="hrZonesBody" class="tabular"></tbody></table></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Data Backup & Restore -->
-      <div class="card section-gap">
-        <div class="card-header" style="margin-bottom:10px;">
-          <div>
-            <div class="card-title">Backup &amp; Device Transfer</div>
-            <div class="card-subtitle">All check-offs, gym weights, notes, and weight logs stay privately in your browser's localStorage. Export a JSON backup anytime.</div>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn" type="button" onclick="exportBackup()">Export JSON Backup</button>
-            <button class="btn" type="button" onclick="document.getElementById(&#39;importBackupInput&#39;).click()">Import JSON Backup</button>
-            <input type="file" id="importBackupInput" accept=".json" style="display:none;" onchange="importBackup(this.files[0])"/>
-          </div>
-        </div>
-      </div>
-
+    <section id="tab-week" class="card hidden">
+      <h2 style="margin:0 0 8px;font-size:16px;">Recent Synced Activities (28d)</h2>
+      <div id="activitiesList"></div>
     </section>
 
+    <section id="tab-fitness" class="card hidden">
+      <h2 style="margin:0 0 8px;font-size:16px;">Recent Wellness &amp; Load</h2>
+      <div id="wellnessList"></div>
+    </section>
+
+    <section id="tab-brief" class="card hidden">
+      <div class="topbar" style="margin-bottom:8px;">
+        <h2 style="margin:0;font-size:16px;">Coach Brief (7d Export)</h2>
+        <button class="primary" id="copyBriefBtn" type="button">Copy Brief</button>
+      </div>
+      <textarea id="briefText" readonly></textarea>
+    </section>
   </main>
 
-  <script>
-    /* =========================================================================
-       STATE & CONSTANTS
-       ========================================================================= */
-    const STORAGE_KEY = 'ironman_taupo_2028_os_v2';
-    const PLAN_START = new Date(2026, 10, 16); // Mon 16 Nov 2026 (Week 1)
-    const RACE_DATE  = new Date(2028, 2, 4);   // Sat 4 Mar 2028 (Ironman NZ Taupō)
-    const TOTAL_WEEKS = 68;
-    const START_WEIGHT = 86.0;
-    const TARGET_WEIGHT = 70.0;
+  <nav>
+    <button data-tab="today" class="active" type="button">Today</button>
+    <button data-tab="week" type="button">Activities</button>
+    <button data-tab="fitness" type="button">Fitness</button>
+    <button data-tab="brief" type="button">Brief</button>
+  </nav>
 
-    const DEFAULT_STATE = {
-      raceMode: '70.3', // '70.3' or '140.6'
-      currentWeek: 1,
-      completed: {},    // { "w1_mon_0": true }
-      notes: {},        // { "w1_mon": "Felt strong" }
-      gymLogs: {},      // { "mon_0": "85kg x 8" }
-      weights: [
-        { date: '2026-11-16', kg: 86.0 }
+  <script>
+    const SCHEDULE = {
+      Mon: [
+        { time: '4:00 AM', type: 'Bike', title: 'Indoor Bike 1 — Easy Zone 2', dur: '50m', sync: true },
+        { time: '5:00 PM', type: 'Gym', title: 'Gym 1 — Upper Body + Abs (v3.0)', dur: '50m', sync: false },
+        { time: '6:00 PM', type: 'Swim', title: 'Swim 3 [Ramp-Up] — Easy Aerobic / Pull', dur: '40m', sync: true },
+        { time: '6:45 PM', type: 'Sauna', title: 'Sauna / Steam (opt. on Swim 3; 5:55 PM base)', dur: '15m', sync: false }
       ],
-      zones: { ftp: 230, runPace: '4:45', maxHr: 192, restHr: 54 },
-      creds: { icuId: '', icuKey: '', stravaId: '', stravaSecret: '', stravaRefresh: '' },
-      syncedActivities: [], // [{ date:'YYYY-MM-DD', type:'bike'|'run'|'swim'|'gym', name, durationMin, distKm, avgHr, npWatts, paceStr, tss }]
-      readiness: null       // { ctl, atl, tsb, rhr, hrv, updated }
+      Tue: [
+        { time: '4:00 AM', type: 'Run', title: 'Run 1 — Quality / Tempo', dur: '45–50m', sync: true },
+        { time: '5:30 PM', type: 'Boxing', title: 'Boxing 1 — Fixed Class', dur: '45m', sync: false }
+      ],
+      Wed: [
+        { time: '4:00 PM', type: 'Gym', title: 'Gym 2 — Lower Body + Obliques (v3.0)', dur: '55–60m', sync: false },
+        { time: '5:15 PM', type: 'Swim', title: 'Swim 1 — Technique & Drills', dur: '40–45m', sync: true },
+        { time: '6:05 PM', type: 'Sauna', title: 'Sauna / Steam', dur: '15m', sync: false }
+      ],
+      Thu: [
+        { time: '5:30 AM', type: 'Run', title: 'Run 2 — Easy Aerobic Flush', dur: '45m', sync: true },
+        { time: '5:30 PM', type: 'Boxing', title: 'Boxing 2 — Fixed Class', dur: '45m', sync: false }
+      ],
+      Fri: [
+        { time: '4:00 AM', type: 'Bike', title: 'Indoor Bike 2 — Sweet Spot / Tempo', dur: '55m', sync: true },
+        { time: '5:00 PM', type: 'Gym', title: 'Gym 3 — Full Body + Abs (moderate legs)', dur: '50m', sync: false },
+        { time: '5:55 PM', type: 'Sauna', title: 'Sauna / Steam (out before 6:45 PM)', dur: '15–20m', sync: false }
+      ],
+      Sat: [
+        { time: '7:00 AM', type: 'Bike', title: 'Indoor Bike 3 — Long Ride (6:00 AM peak 140.6)', dur: '2–4.5h', sync: true },
+        { time: '9:30 AM', type: 'Run', title: 'Brick Run', dur: '15–25m', sync: true },
+        { time: '2:00 PM', type: 'Golf', title: 'Golf 1 — 9–18 Holes', dur: '2–4.5h', sync: false }
+      ],
+      Sun: [
+        { time: '7:00 AM', type: 'Run', title: 'Run 3 — Long Run', dur: '75–120m', sync: true },
+        { time: '1:00 PM', type: 'Swim', title: 'Swim 2 — Steady Aerobic', dur: '50–60m', sync: true },
+        { time: '2:05 PM', type: 'Sauna', title: 'Sauna / Steam', dur: '15–20m', sync: false }
+      ]
+    };
+    const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const STORAGE_KEY = 'im_checks_v2';
+    let selectedDay = DAYS[(new Date().getDay() + 6) % 7];
+    let activities = [];
+    let wellness = [];
+
+    function loadChecks() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
+    }
+    function saveChecks(obj) { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+
+    function setCountdown() {
+      const race = new Date('2028-03-04T00:00:00+13:00');
+      const days = Math.max(0, Math.ceil((race - new Date()) / 86400000));
+      document.getElementById('countdown').textContent = days + ' days';
+    }
+
+    function matchesSynced(type) {
+      const cutoff = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+      return activities.some(a => {
+        if ((a.date || '') < cutoff) return false;
+        const t = (a.type || '').toLowerCase();
+        if (type === 'Bike') return t.includes('ride') || t.includes('bike') || t.includes('cycling');
+        if (type === 'Run') return t.includes('run');
+        if (type === 'Swim') return t.includes('swim');
+        return false;
+      });
+    }
+
+    function renderToday() {
+      const pills = document.getElementById('dayPills');
+      pills.innerHTML = '';
+      DAYS.forEach(d => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pill' + (d === selectedDay ? ' active' : '');
+        b.textContent = d;
+        b.onclick = () => { selectedDay = d; renderToday(); };
+        pills.appendChild(b);
+      });
+
+      const checks = loadChecks();
+      const list = document.getElementById('todayList');
+      list.innerHTML = '';
+      (SCHEDULE[selectedDay] || []).forEach((s, idx) => {
+        const key = `${selectedDay}-${idx}`;
+        const autoDone = s.sync && matchesSynced(s.type);
+        const checked = Boolean(checks[key] || autoDone);
+
+        const item = document.createElement('div');
+        item.className = 'session';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = checked;
+        cb.onchange = () => {
+          const next = loadChecks();
+          next[key] = cb.checked;
+          saveChecks(next);
+        };
+
+        const body = document.createElement('div');
+        body.style.flex = '1';
+        const top = document.createElement('div');
+        top.className = 'topbar';
+        const tag = document.createElement('span');
+        tag.className = `tag t-${s.type}`;
+        tag.textContent = `${s.time} · ${s.type}`;
+        const dur = document.createElement('span');
+        dur.className = 'sub';
+        dur.textContent = s.dur + (autoDone ? ' · Synced' : '');
+        top.append(tag, dur);
+
+        const title = document.createElement('div');
+        title.style.fontWeight = '600';
+        title.style.marginTop = '6px';
+        title.textContent = s.title;
+
+        body.append(top, title);
+        item.append(cb, body);
+        list.appendChild(item);
+      });
+    }
+
+    function renderStats() {
+      const cutoff = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+      const recentActs = activities.filter(a => (a.date || '') >= cutoff);
+      const mins = recentActs.reduce((sum, a) => sum + (Number(a.minutes) || 0), 0);
+      document.getElementById('weekVol').textContent = (mins / 60).toFixed(1) + 'h';
+      document.getElementById('weekCount').textContent = `${recentActs.length} synced sessions (7d)`;
+
+      const actEl = document.getElementById('activitiesList');
+      actEl.innerHTML = activities.length ? '' : '<div class="sub">No activities in data/activities.json</div>';
+      activities.slice(0, 25).forEach(a => {
+        const r = document.createElement('div');
+        r.className = 'row';
+        r.innerHTML = `<div><strong>${a.date || ''}</strong> · ${a.type || ''} — ${a.name || ''}</div><div>${a.minutes || 0}m · HR ${a.avg_hr ?? '-'}</div>`;
+        actEl.appendChild(r);
+      });
+
+      const wellSorted = [...wellness].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      const latest = wellSorted[0];
+      if (latest && latest.ctl != null) {
+        const ctl = Number(latest.ctl);
+        const atl = Number(latest.atl || 0);
+        document.getElementById('ctlVal').textContent = ctl.toFixed(1);
+        document.getElementById('tsbVal').textContent = `ATL ${atl.toFixed(1)} · TSB ${(ctl - atl).toFixed(1)}`;
+      }
+      const latestWeight = wellSorted.find(w => w.weight != null);
+      if (latestWeight) {
+        document.getElementById('weightVal').textContent = Number(latestWeight.weight).toFixed(1) + ' kg';
+      }
+
+      const wellEl = document.getElementById('wellnessList');
+      wellEl.innerHTML = wellSorted.length ? '' : '<div class="sub">No wellness entries in data/wellness.json</div>';
+      wellSorted.slice(0, 14).forEach(w => {
+        const r = document.createElement('div');
+        r.className = 'row';
+        const tsb = (w.ctl != null && w.atl != null) ? (w.ctl - w.atl).toFixed(1) : '-';
+        r.innerHTML = `<div><strong>${w.date || ''}</strong> · RHR ${w.resting_hr ?? '-'}</div><div>CTL ${w.ctl != null ? Number(w.ctl).toFixed(1) : '-'} · TSB ${tsb}</div>`;
+        wellEl.appendChild(r);
+      });
+
+      const lines = [
+        `Ironman 7d Brief (${cutoff} to ${new Date().toISOString().slice(0, 10)})`,
+        `Synced volume: ${(mins / 60).toFixed(1)}h across ${recentActs.length} sessions`,
+        ...recentActs.map(a => `- ${a.date} | ${a.type} | ${a.name} | ${a.minutes}m | HR ${a.avg_hr ?? '-'} | Load ${a.load ?? '-'}`)
+      ];
+      document.getElementById('briefText').value = lines.join('\n');
+    }
+
+    async function loadData() {
+      const qs = '?t=' + Date.now();
+      try {
+        const [aRes, wRes, mRes] = await Promise.all([
+          fetch('./data/activities.json' + qs),
+          fetch('./data/wellness.json' + qs),
+          fetch('./data/meta.json' + qs).catch(() => null)
+        ]);
+        if (aRes.ok) activities = await aRes.json();
+        if (wRes.ok) wellness = await wRes.json();
+        let metaText = '';
+        if (mRes && mRes.ok) {
+          const meta = await mRes.json();
+          if (meta.updated_at) metaText = ' · Synced ' + meta.updated_at.replace('T', ' ').slice(0, 16) + ' UTC';
+        }
+        document.getElementById('syncStatus').textContent = `Live JSON loaded${metaText}`;
+      } catch {
+        document.getElementById('syncStatus').textContent = 'Offline or data/*.json unavailable';
+      }
+      renderToday();
+      renderStats();
+    }
+
+    document.querySelectorAll('nav button').forEach(btn => {
+      btn.onclick = () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b === btn));
+        ['today', 'week', 'fitness', 'brief'].forEach(id => {
+          document.getElementById('tab-' + id).classList.toggle('hidden', id !== tab);
+        });
+      };
+    });
+
+    document.getElementById('refreshBtn').onclick = loadData;
+    document.getElementById('copyBriefBtn').onclick = async () => {
+      const ta = document.getElementById('briefText');
+      try { await navigator.clipboard.writeText(ta.value); } catch { ta.select(); document.execCommand('copy'); }
     };
 
-    let state = loadState();
-    let openDays = {}; // track expanded day indices
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_STATE);
-        const parsed = JSON.parse(raw);
-        return {
-          ...structuredClone(DEFAULT_STATE),
-          ...parsed,
-          zones: { ...DEFAULT_STATE.zones, ...(parsed.zones || {}) },
-          creds: { ...DEFAULT_STATE.creds, ...(parsed.creds || {}) }
-        };
-      } catch (e) {
-        return structuredClone(DEFAULT_STATE);
-      }
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn('Storage save failed:', e);
-      }
-    }
-
-    /* =========================================================================
-       3-DAY GYM SPLIT DATA (STRICTLY MON / WED / THU)
-       ========================================================================= */
-    const GYM_SPLIT = [
-      {
-        id: 'mon',
-        day: 'Monday',
-        title: 'Lower Body Strength & Tendon Armor',
-        duration: '55 min',
-        badge: 'Heavy Legs — 100+ hrs before Sat Long Ride',
-        exercises: [
-          { name: 'Back Squat or Hack Squat', sets: '3 × 6–8', rpe: 'RPE 7.5–8', cue: 'Controlled 2s descent; drive knees out; protect lower back.' },
-          { name: 'Romanian Deadlift (Barbell or DB)', sets: '3 × 8–10', rpe: 'RPE 8', cue: 'Hinge hips back, soft knees, full hamstring stretch.' },
-          { name: 'Bulgarian Split Squat', sets: '3 × 8 / leg', rpe: 'RPE 7.5', cue: 'Single-leg stability for cycling power & running stride.' },
-          { name: 'Seated Bent-Knee Soleus Calf Raise', sets: '3 × 12–15', rpe: 'RPE 8.5', cue: 'Slow 2s pause at bottom; essential Achilles/run armor.' },
-          { name: 'Tibialis Raise (Wall or Machine)', sets: '3 × 15–20', rpe: 'RPE 8.5', cue: 'Pull toes up hard; prevents shin splints as run volume builds.' },
-          { name: 'Hanging Knee / Leg Raises', sets: '3 × 10–12', rpe: 'RPE 8', cue: 'Curl pelvis upward without swinging for strong aero core.' }
-        ]
-      },
-      {
-        id: 'wed',
-        day: 'Wednesday',
-        title: 'Upper Body Hypertrophy & Future Swim Lats',
-        duration: '50 min',
-        badge: 'Zero Leg Fatigue (Pairs with Wed Sweet-Spot Bike)',
-        exercises: [
-          { name: 'Weighted Pull-Ups or Lat Pulldown', sets: '4 × 8–10', rpe: 'RPE 8.5', cue: 'Full stretch at top; drive elbows down into ribs.' },
-          { name: 'Incline Dumbbell Press', sets: '3 × 8–10', rpe: 'RPE 8.5', cue: '30° incline; builds upper chest and shoulder stability.' },
-          { name: 'Chest-Supported DB / Machine Row', sets: '3 × 10–12', rpe: 'RPE 8.5', cue: 'Protects lower back while thickening mid-back posture.' },
-          { name: 'Straight-Arm Cable Lat Pulldown', sets: '3 × 12–15', rpe: 'RPE 8.5', cue: 'Mimics high-elbow freestyle swim catch mechanics.' },
-          { name: 'Seated Dumbbell Overhead Press', sets: '3 × 8–10', rpe: 'RPE 8', cue: 'Brace core; smooth full overhead lockout.' },
-          { name: 'Superset: Rope Face Pulls + Lateral Raises', sets: '3 × 15 + 12', rpe: 'RPE 8.5', cue: 'Rotator cuff health and athletic shoulder cap.' }
-        ]
-      },
-      {
-        id: 'thu',
-        day: 'Thursday',
-        title: 'Full Body Athletic & Posterior Chain',
-        duration: '50 min',
-        badge: 'Fri is 100% Lift-Free (48h+ Recovery before Weekend)',
-        exercises: [
-          { name: 'Trap Bar Deadlift or Barbell Hip Thrust', sets: '3 × 6–8', rpe: 'RPE 7.5', cue: 'Explosive hip drive with low spinal fatigue.' },
-          { name: 'Dumbbell Walking Lunges', sets: '2 × 10 / leg', rpe: 'RPE 7.5', cue: 'Light-moderate load for glute engagement without soreness.' },
-          { name: 'Single-Arm Cable or DB Row', sets: '3 × 10–12 / side', rpe: 'RPE 8.5', cue: 'Anti-rotation core stability + unilateral swim pull.' },
-          { name: 'Weighted Dips or Deficit Push-Ups', sets: '3 × 8–12', rpe: 'RPE 8.5', cue: 'Controlled depth; strong triceps for swim finish push.' },
-          { name: 'Superset: Pallof Press + Copenhagen Plank', sets: '3 × 12 + 25s', rpe: 'RPE 8', cue: 'Adductor & anti-rotation armor for long-course running.' }
-        ]
-      }
-    ];
-
-    /* =========================================================================
-       68-WEEK PERIODIZATION ENGINE
-       ========================================================================= */
-    function addDays(date, days) {
-      const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-      d.setDate(d.getDate() + days);
-      return d;
-    }
-
-    function fmtISO(date) {
-      const y = date.getFullYear();
-      const m = String(date.getMonth() + 1).padStart(2, '0');
-      const d = String(date.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
-
-    function fmtShortDate(date) {
-      return date.toLocaleDateString('en-NZ', { day: 'numeric', month: 'short' });
-    }
-
-    function fmtFullRange(startDate) {
-      const endDate = addDays(startDate, 6);
-      const s = startDate.toLocaleDateString('en-NZ', { day: 'numeric', month: 'short' });
-      const e = endDate.toLocaleDateString('en-NZ', { day: 'numeric', month: 'short', year: 'numeric' });
-      return `${s} – ${e}`;
-    }
-
-    function getPhaseInfo(w) {
-      if (w <= 6) {
-        return {
-          name: 'Phase 1: 2026 Base & Recomp (No Swim)',
-          short: '2026 Base (No Swim)',
-          badgeClass: 'badge-bike',
-          swimActive: false,
-          focus: 'Build aerobic engine on Bike & Run, lock in 3-day Gym Split (Mon/Wed/Thu), and drive steady fat loss toward 70 kg. Swimming starts Week 7 (Jan 2027).'
-        };
-      }
-      if (w <= 24) {
-        return {
-          name: 'Phase 2: Aerobic Foundation & Swim Launch',
-          short: 'Aerobic + Swim Launch',
-          badgeClass: 'badge-swim',
-          swimActive: true,
-          focus: 'Introduce 3x/week technique-first swimming while maintaining 3-day strength and building Zone 2 endurance inside 10–12 hrs/wk.'
-        };
-      }
-      if (w <= 48) {
-        return {
-          name: 'Phase 3: Strength-Endurance & 70.3 Build',
-          short: 'Strength-Endurance Build',
-          badgeClass: 'badge-run',
-          swimActive: true,
-          focus: 'Add brick runs off Saturday long rides, sharpen Sweet-Spot/Threshold power, and practice 60–90g carbs/hr race fueling.'
-        };
-      }
-      if (w <= 65) {
-        return {
-          name: 'Phase 4: Ironman Taupō Specific Peak',
-          short: 'Taupō Specific Peak',
-          badgeClass: 'badge-gym',
-          swimActive: true,
-          focus: 'Course-specific aero endurance, rolling-hill power discipline, lake-ready open-water swim sets, and peak weekend bricks.'
-        };
-      }
-      return {
-        name: 'Phase 5: Taper & Taupō Race Week',
-        short: w === 68 ? 'Race Week!' : 'Taper',
-        badgeClass: 'badge-race',
-        swimActive: true,
-        focus: w === 68
-          ? 'Race Week — Ironman New Zealand (Taupō, Sat 4 Mar 2028). Prioritize sleep, carb-loading Thu–Fri, and short 15–20 min openers.'
-          : 'Reduce endurance volume 25–45% while keeping brief race-pace openers to shed fatigue and arrive razor sharp.'
-      };
-    }
-
-    function generateWeekPlan(w) {
-      const start = addDays(PLAN_START, (w - 1) * 7);
-      const phase = getPhaseInfo(w);
-      const isDeload = (w % 4 === 0) && (w < 66);
-      const isFull = state.raceMode === '140.6';
-      const deloadMult = isDeload ? 0.8 : 1.0;
-
-      // Progressive durations (minutes) capped inside ~10-12 hr/wk realistic window
-      const prog = Math.min(1, (w - 1) / 56);
-      const scale = (minVal, maxVal) => Math.round((minVal + (maxVal - minVal) * prog) * deloadMult / 5) * 5;
-
-      // Special Race Week (Week 68)
-      if (w === 68) {
-        return {
-          week: w, start, phase, isDeload: false, isRaceWeek: true,
-          days: [
-            { key: 'mon', name: 'Monday', date: addDays(start, 0), sessions: [
-              { type: 'swim', title: 'Easy Shakeout Swim', dur: 30, desc: '1,200m easy with 4×50m smooth race-pace openers. Stay relaxed.' },
-              { type: 'mob', title: 'Daily Mobility & Travel Prep', dur: 15, desc: 'Full 15-min routine. Keep legs fresh.' }
-            ]},
-            { key: 'tue', name: 'Tuesday', date: addDays(start, 1), sessions: [
-              { type: 'bike', title: 'Short Aero Openers', dur: 40, desc: '25m Z1-Z2 + 3×3m @ race watts (2m easy) + 10m spin. Verify bike shifting & tires.' },
-              { type: 'run', title: 'Easy Brick Jog', dur: 15, desc: '15m easy Z2 + 4×20s smooth strides.' }
-            ]},
-            { key: 'wed', name: 'Wednesday', date: addDays(start, 2), sessions: [
-              { type: 'swim', title: 'Lake Taupō Sighting Swim', dur: 25, desc: '1,000m relaxed wetsuit swim with bilateral breathing & buoy sighting.' },
-              { type: 'mob', title: 'Mobility & Carb-Load Start', dur: 15, desc: 'Gentle hip/thoracic flow. Begin increasing clean carbs + electrolytes.' }
-            ]},
-            { key: 'thu', name: 'Thursday', date: addDays(start, 3), sessions: [
-              { type: 'run', title: 'Short Run Openers', dur: 25, desc: '15m easy Z2 + 4×30s crisp strides + 5m walk/cool down.' },
-              { type: 'rest', title: 'Athlete Check-In & Carb Load', dur: 0, desc: 'Target 7–8g carbs/kg today, low fiber, high sodium hydration.' }
-            ]},
-            { key: 'fri', name: 'Friday', date: addDays(start, 4), sessions: [
-              { type: 'bike', title: 'Bike Racking & 15m Spin', dur: 20, desc: '15m super easy spin to check brakes/gears before T1 bike check-in.' },
-              { type: 'swim', title: '10m Lake Dip (Optional)', dur: 10, desc: 'Brief wetsuit comfort check at Lake Taupō.' }
-            ]},
-            { key: 'sat', name: 'Saturday', date: addDays(start, 5), sessions: [
-              { type: 'bike', title: isFull ? 'RACE DAY: IRONMAN NEW ZEALAND (140.6)' : 'RACE DAY: IRONMAN 70.3 TAUPŌ', dur: isFull ? 660 : 300, desc: isFull
-                ? '3.8 km Lake Taupō Swim → 180 km Bike (steady Z2/low Z3, 80–90g carbs/hr) → 42.2 km Run. Execute your pacing and enjoy the finish!'
-                : '1.9 km Lake Taupō Swim → 90 km Bike (controlled race watts, 75–85g carbs/hr) → 21.1 km Run. Sub-5:00 execution!' }
-            ]},
-            { key: 'sun', name: 'Sunday', date: addDays(start, 6), sessions: [
-              { type: 'rest', title: 'Celebration & Full Recovery', dur: 0, desc: 'Easy walk, rehydrate, protein-rich meals, and celebrate becoming an Ironman Taupō finisher.' }
-            ]}
-          ]
-        };
-      }
-
-      // Taper Weeks 66 & 67
-      const taperMult = w === 66 ? 0.75 : (w === 67 ? 0.55 : 1.0);
-      const tScale = (minVal, maxVal) => Math.max(25, Math.round(scale(minVal, maxVal) * taperMult / 5) * 5);
-
-      const gymSetsNote = isDeload ? 'DELOAD: Reduce by 1 working set per lift (keep weight crisp).' : (w >= 66 ? 'TAPER: 2 crisp sets per lift @ RPE 7 (no soreness).' : 'Full 3-day split sets (see Gym tab).');
-
-      const satRideDur = isFull
-        ? tScale(120, 270) // builds from 2h up to 4.5h peak
-        : tScale(110, 195); // builds from 1h50 up to 3h15 peak
-
-      const satBrickDur = (w >= 20 && w < 67 && !isDeload) ? (isFull ? 25 : 20) : 0;
-
-      const sunRunDur = isFull
-        ? tScale(65, 135) // builds from 65m up to 2h15 peak
-        : tScale(60, 105); // builds from 60m up to 1h45 peak
-
-      const tueBikeDur = phase.swimActive ? tScale(45, 60) : tScale(55, 70);
-      const wedBikeDur = tScale(50, 70);
-      const monRunDur  = tScale(35, 45);
-      const friRunDur  = phase.swimActive ? tScale(40, 55) : tScale(45, 60);
-      const swimDur    = tScale(40, 55);
-
-      const days = [
-        {
-          key: 'mon', name: 'Monday', date: addDays(start, 0),
-          sessions: [
-            { type: 'gym', title: 'Gym Day 1: Lower Body & Tendon Armor', dur: isDeload ? 45 : 55, desc: `Back Squat, RDL, Bulgarian Split Squat, Soleus & Tibialis Raises, Hanging Leg Raises. ${gymSetsNote}` },
-            { type: 'run', title: 'Easy Aerobic Run + Strides', dur: monRunDur, desc: `${monRunDur - 5}m strict Zone 2 nasal/conversational run + 4×20s relaxed strides (full walk recovery).` },
-            { type: 'mob', title: 'Daily Mobility Routine', dur: 15, desc: 'Hip flexors, thoracic rotation, 90/90 hips, ankles, wall slides, dead hang.' }
-          ]
-        },
-        {
-          key: 'tue', name: 'Tuesday', date: addDays(start, 1),
-          sessions: [
-            ...(phase.swimActive ? [{
-              type: 'swim',
-              title: w <= 16 ? 'Swim 1: Technique & Catch Mechanics' : 'Swim 1: Threshold & Pacing Intervals',
-              dur: swimDur,
-              desc: w <= 16
-                ? '300m warm-up + 6×50m catch-up/fingertip drag drills + 8×100m aerobic steady (20s rest) + 200m pull buoy.'
-                : '400m warm-up + 8×200m @ CSS/Threshold pace (20s rest) + 200m easy cool down.'
-            }] : []),
-            {
-              type: 'bike',
-              title: 'Zone 2 Aerobic Endurance Ride',
-              dur: tueBikeDur,
-              desc: `${tueBikeDur}m steady Zone 2 (65–72% FTP, cadence 85–95 rpm). Focus on fat oxidation and relaxed shoulders.`
-            },
-            { type: 'mob', title: 'Daily Mobility Routine', dur: 15, desc: '15-min mobility flow (see Gym & Mobility tab).' }
-          ]
-        },
-        {
-          key: 'wed', name: 'Wednesday', date: addDays(start, 2),
-          sessions: [
-            {
-              type: 'bike',
-              title: isDeload ? 'Easy Spin + Cadence Drills' : 'Sweet-Spot / Race-Pace Bike Intervals',
-              dur: wedBikeDur,
-              desc: isDeload
-                ? `${wedBikeDur}m Z1–Z2 spin with 4×1m high-cadence (100+ rpm) spin-ups.`
-                : `15m warm-up + ${w >= 25 ? '3×12m' : '2×12m'} @ 88–92% FTP (Sweet-Spot, 4m easy spin between) + 10m cool down.`
-            },
-            {
-              type: 'gym',
-              title: 'Gym Day 2: Upper Body & Swim Lats',
-              dur: isDeload ? 40 : 50,
-              desc: `Pull-Ups/Lat Pulldown, Incline DB Press, Chest-Supported Row, Straight-Arm Pulldown, DB OHP, Face Pulls + Lat Raises. ${gymSetsNote}`
-            }
-          ]
-        },
-        {
-          key: 'thu', name: 'Thursday', date: addDays(start, 3),
-          sessions: [
-            ...(phase.swimActive ? [{
-              type: 'swim',
-              title: 'Swim 2: Pull Buoy & Aerobic Strength',
-              dur: swimDur,
-              desc: '300m warm-up + 4×300m steady pull buoy (focus on high-elbow catch & long strokes, 25s rest) + 200m easy.'
-            }] : []),
-            {
-              type: 'gym',
-              title: 'Gym Day 3: Full Body Athletic & Core',
-              dur: isDeload ? 40 : 50,
-              desc: `Trap Bar DL/Hip Thrust, Walking Lunges, Single-Arm Row, Dips, Pallof Press + Copenhagen Plank. ${gymSetsNote}`
-            },
-            { type: 'mob', title: 'Daily Mobility Routine', dur: 15, desc: 'Extra focus on couch stretch & thoracic extension.' }
-          ]
-        },
-        {
-          key: 'fri', name: 'Friday', date: addDays(start, 4),
-          sessions: [
-            ...(phase.swimActive ? [{
-              type: 'swim',
-              title: 'Swim 3: Continuous Open-Water Endurance',
-              dur: Math.max(35, swimDur - 5),
-              desc: '300m warm-up + continuous 1,000–1,800m steady sighting practice (lift eyes every 8–10 strokes) + 200m easy.'
-            }] : []),
-            {
-              type: 'run',
-              title: isDeload ? 'Easy Shakeout Run (Lift-Free Friday)' : 'Tempo / Cruise Interval Run (Lift-Free Friday)',
-              dur: friRunDur,
-              desc: isDeload
-                ? `${friRunDur}m light Zone 2 run. Zero gym today so legs rebound for Saturday.`
-                : `15m Z2 warm-up + ${w >= 25 ? '3×8m' : '2×8m'} @ Threshold/Tempo pace (2m easy jog recovery) + 10m cool down. Zero gym today.`
-            }
-          ]
-        },
-        {
-          key: 'sat', name: 'Saturday', date: addDays(start, 5),
-          sessions: [
-            {
-              type: 'bike',
-              title: 'Long Ride (Aero & Nutrition Practice)',
-              dur: satRideDur,
-              desc: `${Math.floor(satRideDur/60)}h ${satRideDur%60 ? (satRideDur%60)+'m' : ''} steady Zone 2 (65–75% FTP). Fuel 60–90g carbs/hr + electrolytes. Practice aero tuck on flats & smooth cadence on hills.`
-            },
-            ...(satBrickDur > 0 ? [{
-              type: 'run',
-              title: 'Transition Brick Run (Off the Bike)',
-              dur: satBrickDur,
-              desc: `${satBrickDur}m straight off the bike: first 5m relaxed cadence reset, then settle into controlled race effort.`
-            }] : [])
-          ]
-        },
-        {
-          key: 'sun', name: 'Sunday', date: addDays(start, 6),
-          sessions: [
-            {
-              type: 'run',
-              title: 'Long Aerobic Run',
-              dur: sunRunDur,
-              desc: `${Math.floor(sunRunDur/60)}h ${sunRunDur%60 ? (sunRunDur%60)+'m' : ''} conversational Zone 2 endurance run. Keep HR steady; fuel with 30–60g carbs/hr on runs over 75 min.`
-            },
-            { type: 'mob', title: 'Sunday Recovery Mobility', dur: 15, desc: 'Full 15-min mobility & foam rolling for calves, quads, and hips.' }
-          ]
-        }
-      ];
-
-      return { week: w, start, phase, isDeload, isRaceWeek: false, days };
-    }
-
-    /* =========================================================================
-       RENDERING: SCHEDULE & KPIS
-       ========================================================================= */
-    function getTypeBadge(type) {
-      const map = {
-        swim: ['Swim', 'badge-swim'],
-        bike: ['Bike', 'badge-bike'],
-        run:  ['Run',  'badge-run'],
-        gym:  ['Gym',  'badge-gym'],
-        mob:  ['Mobility', 'badge-mob'],
-        rest: ['Recovery', 'badge-rest']
-      };
-      const [label, cls] = map[type] || ['Session', 'badge-rest'];
-      return `<span class="badge ${cls}">${label}</span>`;
-    }
-
-    function fmtHours(mins) {
-      const h = Math.floor(mins / 60);
-      const m = mins % 60;
-      if (h === 0) return `${m}m`;
-      return m === 0 ? `${h}h` : `${h}h ${m}m`;
-    }
-
-    function populateWeekDropdown() {
-      const sel = document.getElementById('weekSelector');
-      sel.innerHTML = '';
-      for (let w = 1; w <= TOTAL_WEEKS; w++) {
-        const start = addDays(PLAN_START, (w - 1) * 7);
-        const phase = getPhaseInfo(w);
-        const deloadTag = (w % 4 === 0 && w < 66) ? ' [Deload]' : (w === 68 ? ' [RACE WEEK]' : '');
-        const opt = document.createElement('option');
-        opt.value = w;
-        opt.textContent = `W${w} (${fmtShortDate(start)}) — ${phase.short}${deloadTag}`;
-        sel.appendChild(opt);
-      }
-      sel.value = state.currentWeek;
-    }
-
-    function matchSyncedActivity(dateISO, sessionType) {
-      if (!state.syncedActivities || !state.syncedActivities.length) return null;
-      return state.syncedActivities.find(a => a.date === dateISO && a.type === sessionType) || null;
-    }
-
-    function renderSchedule() {
-      const plan = generateWeekPlan(state.currentWeek);
-      const todayISO = fmtISO(new Date());
-
-      // Header info
-      document.getElementById('weekTitle').textContent = `Week ${plan.week} of ${TOTAL_WEEKS}`;
-      document.getElementById('weekDateRange').textContent = fmtFullRange(plan.start);
-
-      const phaseBadge = document.getElementById('weekPhaseBadge');
-      phaseBadge.textContent = plan.phase.name;
-      phaseBadge.className = `badge ${plan.phase.badgeClass}`;
-
-      const specialBadge = document.getElementById('weekSpecialBadge');
-      if (plan.isDeload) {
-        specialBadge.style.display = 'inline-flex';
-        specialBadge.className = 'badge badge-deload';
-        specialBadge.textContent = 'Deload Week (-20% Vol)';
-      } else if (plan.isRaceWeek) {
-        specialBadge.style.display = 'inline-flex';
-        specialBadge.className = 'badge badge-race';
-        specialBadge.textContent = 'Taupō Race Week';
-      } else {
-        specialBadge.style.display = 'none';
-      }
-
-      document.getElementById('weekFocusText').textContent = plan.phase.focus;
-      document.getElementById('btnPrevWeek').disabled = state.currentWeek <= 1;
-      document.getElementById('btnNextWeek').disabled = state.currentWeek >= TOTAL_WEEKS;
-      document.getElementById('weekSelector').value = state.currentWeek;
-
-      // Render 7 Days
-      const container = document.getElementById('daysContainer');
-      container.innerHTML = '';
-
-      let totalWeekMins = 0;
-      let completedWeekMins = 0;
-      let totalSessions = 0;
-      let doneSessions = 0;
-
-      plan.days.forEach((day, dIdx) => {
-        const dayISO = fmtISO(day.date);
-        const isToday = dayISO === todayISO;
-        const dayKey = `w${plan.week}_${day.key}`;
-        const dayMins = day.sessions.reduce((acc, s) => acc + (s.type === 'mob' ? 0 : s.dur), 0);
-
-        let dayDoneCount = 0;
-        day.sessions.forEach((s, sIdx) => {
-          const sKey = `${dayKey}_${sIdx}`;
-          const synced = matchSyncedActivity(dayISO, s.type);
-          const isDone = Boolean(state.completed[sKey] || synced);
-          if (s.type !== 'rest') {
-            totalSessions++;
-            if (s.type !== 'mob') totalWeekMins += s.dur;
-            if (isDone) {
-              doneSessions++;
-              dayDoneCount++;
-              if (s.type !== 'mob') completedWeekMins += s.dur;
-            }
-          }
-        });
-
-        const countableDaySessions = day.sessions.filter(s => s.type !== 'rest').length;
-        const allDone = countableDaySessions > 0 && dayDoneCount === countableDaySessions;
-
-        // Default open today, or Monday/Sat/Sun if not set
-        const isOpen = openDays[dayKey] !== undefined ? openDays[dayKey] : (isToday || dIdx === 0 || dIdx === 5 || dIdx === 6);
-
-        const uniqueTypes = [...new Set(day.sessions.map(s => s.type))];
-        const badgesHtml = uniqueTypes.map(t => getTypeBadge(t)).join('');
-
-        const sessionsHtml = day.sessions.map((s, sIdx) => {
-          const sKey = `${dayKey}_${sIdx}`;
-          const synced = matchSyncedActivity(dayISO, s.type);
-          const isChecked = Boolean(state.completed[sKey] || synced);
-
-          let telemetryHtml = '';
-          if (synced) {
-            const parts = [];
-            if (synced.name) parts.push(`<strong>${escapeHtml(synced.name)}</strong>`);
-            if (synced.durationMin) parts.push(`${synced.durationMin}m`);
-            if (synced.distKm) parts.push(`${synced.distKm} km`);
-            if (synced.npWatts) parts.push(`${synced.npWatts}W NP`);
-            if (synced.paceStr) parts.push(`${synced.paceStr}/km`);
-            if (synced.avgHr) parts.push(`${synced.avgHr} bpm`);
-            if (synced.tss) parts.push(`TSS ${synced.tss}`);
-            telemetryHtml = `<div class="telemetry-strip">✓ Synced (${escapeHtml(synced.source || 'Device')}): ${parts.join(' • ')}</div>`;
-          }
-
-          return `
-            <div class="session-item ${isChecked ? 'completed' : ''}">
-              <input class="session-check" type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSession('${sKey}', this.checked)" aria-label="Mark ${escapeHtml(s.title)} complete" />
-              <div class="session-content">
-                <div class="session-top">
-                  <div class="session-title-wrap">
-                    ${getTypeBadge(s.type)}
-                    <span class="session-title">${escapeHtml(s.title)}</span>
-                  </div>
-                  ${s.dur > 0 ? `<span class="session-dur tabular">${fmtHours(s.dur)}</span>` : ''}
-                </div>
-                <div class="session-desc">${escapeHtml(s.desc)}</div>
-                ${telemetryHtml}
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        const noteVal = state.notes[dayKey] || '';
-
-        const card = document.createElement('div');
-        card.className = `day-card ${isToday ? 'today-card' : ''} ${isOpen ? 'open' : ''}`;
-        card.innerHTML = `
-          <div class="day-header" onclick="toggleDayCard('${dayKey}', this.parentElement)">
-            <div class="day-left">
-              <div class="day-date-box">
-                <div class="day-name">${day.name} ${isToday ? '<span class="today-pill">Today</span>' : ''}</div>
-                <div class="day-date-str tabular">${fmtShortDate(day.date)}</div>
-              </div>
-              <div class="day-pills">${badgesHtml}</div>
-            </div>
-            <div class="day-right">
-              <span class="day-hours tabular">${dayMins > 0 ? fmtHours(dayMins) : 'Rest'}</span>
-              <span class="day-done-count tabular ${allDone ? 'all-done' : ''}">${dayDoneCount}/${countableDaySessions}</span>
-              <span class="chevron">▼</span>
-            </div>
-          </div>
-          <div class="day-body">
-            <div class="session-list">${sessionsHtml}</div>
-            <div class="day-note-box">
-              <input type="text" placeholder="Add daily note (e.g., RPE, sleep, fueling, energy)..." value="${escapeHtml(noteVal)}" onchange="saveDayNote('${dayKey}', this.value)" />
-            </div>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-
-      // Update KPIs
-      const daysLeft = Math.max(0, Math.ceil((RACE_DATE - new Date()) / (1000 * 60 * 60 * 24)));
-      document.getElementById('kpiCountdown').textContent = `${daysLeft} days`;
-
-      const pct = totalSessions ? Math.round((doneSessions / totalSessions) * 100) : 0;
-      document.getElementById('kpiWeekHours').textContent = `${(completedWeekMins / 60).toFixed(1)} / ${(totalWeekMins / 60).toFixed(1)}h`;
-      document.getElementById('kpiWeekBar').style.width = `${pct}%`;
-      document.getElementById('kpiWeekDone').textContent = `${doneSessions} / ${totalSessions} sessions (${pct}%)`;
-
-      renderWeightKpi();
-      renderReadinessKpi();
-    }
-
-    function toggleDayCard(dayKey, cardEl) {
-      const willOpen = !cardEl.classList.contains('open');
-      openDays[dayKey] = willOpen;
-      cardEl.classList.toggle('open', willOpen);
-    }
-
-    function toggleAllDays(expand) {
-      const plan = generateWeekPlan(state.currentWeek);
-      plan.days.forEach(d => { openDays[`w${plan.week}_${d.key}`] = expand; });
-      renderSchedule();
-    }
-
-    function toggleSession(sKey, checked) {
-      state.completed[sKey] = checked;
-      saveState();
-      renderSchedule();
-    }
-
-    function saveDayNote(dayKey, val) {
-      state.notes[dayKey] = val;
-      saveState();
-    }
-
-    function changeWeek(delta) {
-      const next = Math.min(TOTAL_WEEKS, Math.max(1, state.currentWeek + delta));
-      if (next !== state.currentWeek) {
-        state.currentWeek = next;
-        saveState();
-        renderSchedule();
-      }
-    }
-
-    function selectWeek(w) {
-      state.currentWeek = Math.min(TOTAL_WEEKS, Math.max(1, w));
-      saveState();
-      renderSchedule();
-    }
-
-    function goToCurrentWeek() {
-      const now = new Date();
-      const diffDays = Math.floor((now - PLAN_START) / (1000 * 60 * 60 * 24));
-      const w = Math.min(TOTAL_WEEKS, Math.max(1, Math.floor(diffDays / 7) + 1));
-      state.currentWeek = w;
-      saveState();
-      renderSchedule();
-    }
-
-    function setRaceMode(mode) {
-      state.raceMode = mode;
-      saveState();
-      updateRaceModeButtons();
-      renderSchedule();
-    }
-
-    function updateRaceModeButtons() {
-      document.getElementById('mode703').classList.toggle('active', state.raceMode === '70.3');
-      document.getElementById('mode1406').classList.toggle('active', state.raceMode === '140.6');
-    }
-
-    /* =========================================================================
-       TAB NAVIGATION & KEYBOARD SHORTCUTS
-       ========================================================================= */
-    function switchTab(tabId) {
-      document.querySelectorAll('.nav-tab').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabId);
-      });
-      document.querySelectorAll('.tab-panel').forEach(panel => {
-        panel.classList.toggle('active', panel.id === `tab-${tabId}`);
-      });
-      if (tabId === 'recomp') renderWeightSection();
-    }
-
-    document.addEventListener('keydown', (e) => {
-      const tag = (e.target && e.target.tagName) || '';
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
-      const scheduleActive = document.getElementById('tab-schedule').classList.contains('active');
-      if (!scheduleActive) return;
-      if (e.key === 'ArrowLeft') changeWeek(-1);
-      if (e.key === 'ArrowRight') changeWeek(1);
-    });
-
-    /* =========================================================================
-       3-DAY GYM SPLIT RENDERER & LOGGING
-       ========================================================================= */
-    function renderGymSplit() {
-      const wrap = document.getElementById('gymSplitContainer');
-      wrap.innerHTML = GYM_SPLIT.map(block => `
-        <div class="gym-day-card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">${block.day} — ${block.title}</div>
-              <div class="card-subtitle">${block.badge}</div>
-            </div>
-            <span class="badge badge-gym">${block.duration}</span>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th style="width:48%">Exercise &amp; Coaching Cue</th>
-                  <th>Sets × Reps</th>
-                  <th>Intensity</th>
-                  <th>Working Weight</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${block.exercises.map((ex, idx) => {
-                  const key = `${block.id}_${idx}`;
-                  const val = state.gymLogs[key] || '';
-                  return `
-                    <tr>
-                      <td>
-                        <span class="ex-name">${ex.name}</span>
-                        <span class="ex-cue">${ex.cue}</span>
-                      </td>
-                      <td class="tabular" style="font-weight:700;">${ex.sets}</td>
-                      <td><span class="badge badge-rest">${ex.rpe}</span></td>
-                      <td>
-                        <input class="log-input" type="text" placeholder="e.g. 80kg" value="${escapeHtml(val)}" onchange="saveGymLog('${key}', this.value)" />
-                      </td>
-                    </tr>
-                  `;
-                }).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function saveGymLog(key, val) {
-      state.gymLogs[key] = val;
-      saveState();
-    }
-
-    /* =========================================================================
-       INTERACTIVE MOBILITY & REST TIMER (WEB AUDIO CHIME)
-       ========================================================================= */
-    let timerTotal = 900;
-    let timerRemaining = 900;
-    let timerInterval = null;
-
-    function fmtClock(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    }
-
-    function updateTimerUI() {
-      document.getElementById('timerDisplay').textContent = fmtClock(timerRemaining);
-      document.getElementById('btnTimerToggle').textContent = timerInterval ? 'Pause' : 'Start Timer';
-    }
-
-    function setTimer(seconds, label) {
-      stopTimer();
-      timerTotal = seconds;
-      timerRemaining = seconds;
-      if (label) document.getElementById('timerLabel').textContent = label;
-      updateTimerUI();
-    }
-
-    function startPresetTimer(seconds, label) {
-      setTimer(seconds, label);
-      toggleTimer();
-    }
-
-    function toggleTimer() {
-      if (timerInterval) {
-        stopTimer();
-      } else {
-        if (timerRemaining <= 0) timerRemaining = timerTotal;
-        timerInterval = setInterval(() => {
-          timerRemaining--;
-          updateTimerUI();
-          if (timerRemaining <= 0) {
-            stopTimer();
-            playChime();
-            document.getElementById('timerLabel').textContent = 'Completed! Ready for next set.';
-          }
-        }, 1000);
-      }
-      updateTimerUI();
-    }
-
-    function stopTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-    }
-
-    function resetTimer() {
-      stopTimer();
-      timerRemaining = timerTotal;
-      updateTimerUI();
-    }
-
-    function playChime() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        [880, 1174.66].forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.18);
-          gain.gain.setValueAtTime(0.18, ctx.currentTime + i * 0.18);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.18 + 0.45);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + i * 0.18);
-          osc.stop(ctx.currentTime + i * 0.18 + 0.5);
-        });
-      } catch (e) {}
-    }
-
-    /* =========================================================================
-       BODY RECOMP WEIGHT TRACKER & SVG CHART
-       ========================================================================= */
-    function getLatestWeight() {
-      if (!state.weights.length) return START_WEIGHT;
-      const sorted = [...state.weights].sort((a, b) => a.date.localeCompare(b.date));
-      return sorted[sorted.length - 1].kg;
-    }
-
-    function renderWeightKpi() {
-      const latest = getLatestWeight();
-      const lost = Math.max(0, START_WEIGHT - latest);
-      const remaining = Math.max(0, latest - TARGET_WEIGHT);
-      const pct = Math.min(100, Math.max(0, (lost / (START_WEIGHT - TARGET_WEIGHT)) * 100));
-
-      document.getElementById('kpiWeight').textContent = `${latest.toFixed(1)} kg`;
-      document.getElementById('kpiWeightBar').style.width = `${pct.toFixed(0)}%`;
-      document.getElementById('kpiWeightMeta').textContent = remaining <= 0
-        ? 'Goal achieved (≤70.0 kg)!'
-        : `${remaining.toFixed(1)} kg to 70.0 kg (${pct.toFixed(0)}%)`;
-
-      const badge = document.getElementById('recompRemainingBadge');
-      if (badge) {
-        badge.textContent = remaining <= 0 ? 'Target Reached!' : `${remaining.toFixed(1)} kg to go`;
-      }
-    }
-
-    function logWeight() {
-      const dateInput = document.getElementById('weightDate').value || fmtISO(new Date());
-      const kg = parseFloat(document.getElementById('weightVal').value);
-      if (isNaN(kg) || kg < 40 || kg > 160) return;
-
-      const idx = state.weights.findIndex(w => w.date === dateInput);
-      if (idx >= 0) state.weights[idx].kg = Number(kg.toFixed(1));
-      else state.weights.push({ date: dateInput, kg: Number(kg.toFixed(1)) });
-
-      state.weights.sort((a, b) => a.date.localeCompare(b.date));
-      saveState();
-      document.getElementById('weightVal').value = '';
-      renderWeightSection();
-      renderWeightKpi();
-    }
-
-    function deleteWeight(dateStr) {
-      if (state.weights.length <= 1) return;
-      state.weights = state.weights.filter(w => w.date !== dateStr);
-      saveState();
-      renderWeightSection();
-      renderWeightKpi();
-    }
-
-    function renderWeightSection() {
-      const sorted = [...state.weights].sort((a, b) => a.date.localeCompare(b.date));
-      const tbody = document.getElementById('weightHistoryBody');
-
-      tbody.innerHTML = [...sorted].reverse().map((row, idx, arr) => {
-        const prev = arr[idx + 1];
-        const diff = prev ? (row.kg - prev.kg) : 0;
-        const diffStr = prev ? `${diff > 0 ? '+' : ''}${diff.toFixed(1)} kg` : 'Start';
-        const diffColor = diff < 0 ? 'var(--success)' : (diff > 0 ? 'var(--danger)' : 'var(--text-muted)');
-        return `
-          <tr>
-            <td class="tabular">${row.date}</td>
-            <td class="tabular" style="font-weight:700;">${row.kg.toFixed(1)} kg</td>
-            <td class="tabular" style="font-weight:700; color:${diffColor};">${diffStr}</td>
-            <td style="text-align:right;">
-              ${sorted.length > 1 ? `<button class="btn btn-sm" onclick="deleteWeight('${row.date}')">×</button>` : ''}
-            </td>
-          </tr>
-        `;
-      }).join('');
-
-      renderWeightChart(sorted);
-    }
-
-    function renderWeightChart(data) {
-      const svg = document.getElementById('weightChart');
-      const W = 520, H = 200, padL = 44, padR = 20, padT = 20, padB = 30;
-      const plotW = W - padL - padR;
-      const plotH = H - padT - padB;
-
-      const vals = data.map(d => d.kg);
-      const minY = Math.min(TARGET_WEIGHT - 1, ...vals) - 1;
-      const maxY = Math.max(START_WEIGHT + 1, ...vals) + 1;
-
-      const yScale = v => padT + ((maxY - v) / (maxY - minY)) * plotH;
-      const xScale = i => data.length === 1 ? padL + plotW / 2 : padL + (i / (data.length - 1)) * plotW;
-
-      // Grid lines
-      const ticks = [maxY, (maxY + TARGET_WEIGHT) / 2, TARGET_WEIGHT];
-      let html = '';
-      ticks.forEach(t => {
-        const y = yScale(t);
-        html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-width="1" />`;
-        html += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748B" font-weight="600">${t.toFixed(0)}kg</text>`;
-      });
-
-      // Goal Line (70 kg)
-      const goalY = yScale(TARGET_WEIGHT);
-      html += `<line x1="${padL}" y1="${goalY}" x2="${W - padR}" y2="${goalY}" stroke="#059669" stroke-width="1.5" stroke-dasharray="5 4" />`;
-      html += `<text x="${W - padR}" y="${goalY - 5}" text-anchor="end" font-size="11" fill="#047857" font-weight="700">Goal: 70.0 kg</text>`;
-
-      // Polyline
-      if (data.length > 1) {
-        const pts = data.map((d, i) => `${xScale(i)},${yScale(d.kg)}`).join(' ');
-        html += `<polyline fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />`;
-      }
-
-      // Data points
-      data.forEach((d, i) => {
-        const cx = xScale(i), cy = yScale(d.kg);
-        html += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.5" />`;
-        if (i === 0 || i === data.length - 1 || data.length <= 6) {
-          html += `<text x="${cx}" y="${cy - 9}" text-anchor="middle" font-size="11" fill="#0F172A" font-weight="700">${d.kg.toFixed(1)}</text>`;
-          html += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#64748B">${d.date.slice(5)}</text>`;
-        }
-      });
-
-      svg.innerHTML = html;
-    }
-
-    /* =========================================================================
-       FREE GARMIN / STRAVA / INTERVALS.ICU SYNC
-       ========================================================================= */
-    function renderReadinessKpi() {
-      const valEl = document.getElementById('kpiReadiness');
-      const metaEl = document.getElementById('kpiReadinessMeta');
-      if (!state.readiness) {
-        valEl.textContent = 'Ready';
-        metaEl.textContent = `${state.syncedActivities.length} synced workouts`;
-        return;
-      }
-      const { ctl, atl, tsb } = state.readiness;
-      const formLabel = tsb >= 5 ? 'Fresh' : (tsb >= -15 ? 'Optimal' : 'Fatigued');
-      valEl.textContent = `${formLabel} (${tsb > 0 ? '+' : ''}${Math.round(tsb)})`;
-      metaEl.textContent = `Fitness CTL ${Math.round(ctl)} • Fatigue ATL ${Math.round(atl)}`;
-    }
-
-    function showStatus(elId, cls, msg) {
-      const el = document.getElementById(elId);
-      el.className = `status-msg ${cls}`;
-      el.textContent = msg;
-    }
-
-    function mapSportType(raw) {
-      const s = String(raw || '').toLowerCase();
-      if (s.includes('ride') || s.includes('cycl') || s.includes('bike') || s.includes('virtualride')) return 'bike';
-      if (s.includes('run') || s.includes('jog') || s.includes('treadmill')) return 'run';
-      if (s.includes('swim')) return 'swim';
-      if (s.includes('weight') || s.includes('strength') || s.includes('gym') || s.includes('workout')) return 'gym';
-      return 'rest';
-    }
-
-    async function syncIntervalsIcu() {
-      const athleteId = document.getElementById('icuAthleteId').value.trim() || '0';
-      const apiKey = document.getElementById('icuApiKey').value.trim();
-      if (!apiKey) {
-        showStatus('icuStatus', 'err', 'Please enter your Intervals.icu API Key (Settings → Developer Settings).');
-        return;
-      }
-      state.creds.icuId = athleteId;
-      state.creds.icuKey = apiKey;
-      saveState();
-
-      showStatus('icuStatus', 'info', 'Connecting to Intervals.icu free API...');
-      const auth = 'Basic ' + btoa('API_KEY:' + apiKey);
-      const oldest = fmtISO(addDays(new Date(), -35));
-      const newest = fmtISO(addDays(new Date(), 1));
-
-      try {
-        const [actRes, wellRes] = await Promise.all([
-          fetch(`https://intervals.icu/api/v1/athlete/${encodeURIComponent(athleteId)}/activities?oldest=${oldest}&newest=${newest}`, {
-            headers: { Authorization: auth }
-          }),
-          fetch(`https://intervals.icu/api/v1/athlete/${encodeURIComponent(athleteId)}/wellness?oldest=${oldest}&newest=${newest}`, {
-            headers: { Authorization: auth }
-          })
-        ]);
-
-        if (!actRes.ok) throw new Error(`HTTP ${actRes.status} — Check Athlete ID and API Key.`);
-        const acts = await actRes.json();
-        const mapped = acts.map(a => {
-          const distKm = a.distance ? Number((a.distance / 1000).toFixed(1)) : 0;
-          const durMin = Math.round((a.moving_time || a.elapsed_time || 0) / 60);
-          let paceStr = '';
-          if (mapSportType(a.type) === 'run' && distKm > 0 && durMin > 0) {
-            const spk = Math.round((a.moving_time || 0) / distKm);
-            paceStr = `${Math.floor(spk / 60)}:${String(spk % 60).padStart(2, '0')}`;
-          }
-          return {
-            date: (a.start_date_local || '').slice(0, 10),
-            type: mapSportType(a.type),
-            name: a.name || a.type,
-            durationMin: durMin,
-            distKm,
-            avgHr: a.average_heartrate ? Math.round(a.average_heartrate) : null,
-            npWatts: a.icu_weighted_avg_watts ? Math.round(a.icu_weighted_avg_watts) : (a.average_watts ? Math.round(a.average_watts) : null),
-            paceStr,
-            tss: a.icu_training_load ? Math.round(a.icu_training_load) : null,
-            source: 'Intervals.icu'
-          };
-        });
-
-        mergeSyncedActivities(mapped);
-
-        if (wellRes.ok) {
-          const well = await wellRes.json();
-          const latest = [...well].reverse().find(w => w.ctl != null || w.weight != null);
-          if (latest) {
-            if (latest.ctl != null) {
-              state.readiness = {
-                ctl: latest.ctl,
-                atl: latest.atl || 0,
-                tsb: (latest.ctl || 0) - (latest.atl || 0),
-                updated: latest.id
-              };
-            }
-            if (latest.weight && latest.weight > 40) {
-              const wDate = latest.id || fmtISO(new Date());
-              const existing = state.weights.find(w => w.date === wDate);
-              if (existing) existing.kg = Number(latest.weight.toFixed(1));
-              else state.weights.push({ date: wDate, kg: Number(latest.weight.toFixed(1)) });
-            }
-          }
-        }
-
-        saveState();
-        renderSchedule();
-        renderWeightSection();
-        showStatus('icuStatus', 'ok', `Synced ${mapped.length} activities from Intervals.icu! Check your Weekly Schedule.`);
-      } catch (err) {
-        showStatus('icuStatus', 'err', `Sync failed: ${err.message}`);
-      }
-    }
-
-    async function syncStravaDirect() {
-      const clientId = document.getElementById('stravaClientId').value.trim();
-      const clientSecret = document.getElementById('stravaClientSecret').value.trim();
-      const refreshToken = document.getElementById('stravaRefreshToken').value.trim();
-      if (!clientId || !clientSecret || !refreshToken) {
-        showStatus('garminStatus', 'err', 'Enter Strava Client ID, Client Secret, and Refresh Token.');
-        return;
-      }
-      state.creds.stravaId = clientId;
-      state.creds.stravaSecret = clientSecret;
-      state.creds.stravaRefresh = refreshToken;
-      saveState();
-
-      showStatus('garminStatus', 'info', 'Exchanging Strava token and fetching activities...');
-      try {
-        const tokenRes = await fetch('https://www.strava.com/oauth/token', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            client_id: clientId,
-            client_secret: clientSecret,
-            refresh_token: refreshToken,
-            grant_type: 'refresh_token'
-          })
-        });
-        if (!tokenRes.ok) throw new Error(`Token HTTP ${tokenRes.status}`);
-        const tokenData = await tokenRes.json();
-
-        const actRes = await fetch('https://www.strava.com/api/v3/athlete/activities?per_page=40', {
-          headers: { Authorization: `Bearer ${tokenData.access_token}` }
-        });
-        if (!actRes.ok) throw new Error(`Activities HTTP ${actRes.status}`);
-        const acts = await actRes.json();
-
-        const mapped = acts.map(a => {
-          const distKm = a.distance ? Number((a.distance / 1000).toFixed(1)) : 0;
-          const durMin = Math.round((a.moving_time || 0) / 60);
-          let paceStr = '';
-          if (mapSportType(a.type) === 'run' && distKm > 0) {
-            const spk = Math.round(a.moving_time / distKm);
-            paceStr = `${Math.floor(spk / 60)}:${String(spk % 60).padStart(2, '0')}`;
-          }
-          return {
-            date: (a.start_date_local || '').slice(0, 10),
-            type: mapSportType(a.sport_type || a.type),
-            name: a.name,
-            durationMin: durMin,
-            distKm,
-            avgHr: a.average_heartrate ? Math.round(a.average_heartrate) : null,
-            npWatts: a.weighted_average_watts ? Math.round(a.weighted_average_watts) : (a.average_watts ? Math.round(a.average_watts) : null),
-            paceStr,
-            tss: null,
-            source: 'Strava'
-          };
-        });
-
-        mergeSyncedActivities(mapped);
-        saveState();
-        renderSchedule();
-        showStatus('garminStatus', 'ok', `Synced ${mapped.length} Strava activities!`);
-      } catch (err) {
-        showStatus('garminStatus', 'err', `Strava sync error: ${err.message}`);
-      }
-    }
-
-    function handleGarminFile(file) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const text = e.target.result;
-          let mapped = [];
-          if (file.name.endsWith('.json')) {
-            const arr = JSON.parse(text);
-            mapped = (Array.isArray(arr) ? arr : []).map(a => ({
-              date: String(a.date || a.startTimeLocal || '').slice(0, 10),
-              type: mapSportType(a.activityType?.typeKey || a.type),
-              name: a.activityName || a.name || 'Garmin Activity',
-              durationMin: Math.round((a.duration || 0) / 60),
-              distKm: a.distance ? Number((a.distance / 1000).toFixed(1)) : 0,
-              avgHr: a.averageHR ? Math.round(a.averageHR) : null,
-              npWatts: a.normPower ? Math.round(a.normPower) : null,
-              source: 'Garmin'
-            }));
-          } else {
-            mapped = parseGarminCsv(text);
-          }
-          mergeSyncedActivities(mapped);
-          saveState();
-          renderSchedule();
-          showStatus('garminStatus', 'ok', `Imported ${mapped.length} Garmin workouts from ${file.name}!`);
-        } catch (err) {
-          showStatus('garminStatus', 'err', `Could not parse file: ${err.message}`);
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function parseGarminCsv(csvText) {
-      const lines = csvText.trim().split(/\r?\n/);
-      if (lines.length < 2) return [];
-      const splitCsv = line => {
-        const res = []; let cur = '', inQ = false;
-        for (let i = 0; i < line.length; i++) {
-          const ch = line[i];
-          if (ch === '"') inQ = !inQ;
-          else if (ch === ',' && !inQ) { res.push(cur.trim()); cur = ''; }
-          else cur += ch;
-        }
-        res.push(cur.trim());
-        return res;
-      };
-      const headers = splitCsv(lines[0]).map(h => h.toLowerCase());
-      const findCol = (...names) => headers.findIndex(h => names.some(n => h.includes(n)));
-
-      const iType = findCol('activity type', 'type');
-      const iDate = findCol('date');
-      const iTitle = findCol('title', 'name');
-      const iDist = findCol('distance');
-      const iTime = findCol('time', 'duration');
-      const iHr   = findCol('avg hr', 'average hr');
-      const iPwr  = findCol('normalized power', 'avg power', 'np');
-
-      const out = [];
-      for (let r = 1; r < lines.length; r++) {
-        const cols = splitCsv(lines[r]);
-        if (cols.length < 3) continue;
-        const rawDate = cols[iDate] || '';
-        const dateMatch = rawDate.match(/\d{4}-\d{2}-\d{2}/);
-        if (!dateMatch) continue;
-
-        let durMin = 0;
-        const tStr = cols[iTime] || '';
-        const parts = tStr.split(':').map(Number);
-        if (parts.length === 3 && !parts.some(isNaN)) durMin = Math.round(parts[0] * 60 + parts[1] + parts[2] / 60);
-        else if (parts.length === 2 && !parts.some(isNaN)) durMin = Math.round(parts[0] + parts[1] / 60);
-
-        out.push({
-          date: dateMatch[0],
-          type: mapSportType(cols[iType]),
-          name: cols[iTitle] || cols[iType] || 'Garmin Workout',
-          durationMin: durMin,
-          distKm: parseFloat(cols[iDist]) || 0,
-          avgHr: parseInt(cols[iHr], 10) || null,
-          npWatts: parseInt(cols[iPwr], 10) || null,
-          source: 'Garmin CSV'
-        });
-      }
-      return out;
-    }
-
-    function mergeSyncedActivities(incoming) {
-      const map = new Map();
-      state.syncedActivities.forEach(a => map.set(`${a.date}_${a.type}`, a));
-      incoming.forEach(a => {
-        if (a.date && a.type !== 'rest') map.set(`${a.date}_${a.type}`, a);
-      });
-      state.syncedActivities = Array.from(map.values());
-    }
-
-    function simulateDemoSync() {
-      const plan = generateWeekPlan(state.currentWeek);
-      const demo = [
-        { date: fmtISO(plan.days[0].date), type: 'gym',  name: 'Garmin Strength — Lower Body', durationMin: 54, distKm: 0, avgHr: 122, tss: 48, source: 'Garmin → ICU' },
-        { date: fmtISO(plan.days[0].date), type: 'run',  name: 'Zone 2 Easy Run + Strides', durationMin: 38, distKm: 6.4, avgHr: 141, paceStr: '5:56', tss: 42, source: 'Garmin → ICU' },
-        { date: fmtISO(plan.days[1].date), type: 'bike', name: 'Aerobic Z2 Indoor Ride', durationMin: 60, distKm: 31.2, avgHr: 136, npWatts: 164, tss: 54, source: 'Strava → ICU' },
-        { date: fmtISO(plan.days[2].date), type: 'bike', name: 'Sweet-Spot 2×12m Intervals', durationMin: 58, distKm: 33.0, avgHr: 156, npWatts: 204, tss: 68, source: 'Garmin → ICU' }
-      ];
-      mergeSyncedActivities(demo);
-      state.readiness = { ctl: 44, atl: 49, tsb: -5, updated: fmtISO(new Date()) };
-      saveState();
-      renderSchedule();
-      showStatus('icuStatus', 'ok', `Demo Garmin/Strava telemetry loaded onto Week ${state.currentWeek}! Open the Weekly Schedule tab to view matched cards.`);
-    }
-
-    function clearSyncedData() {
-      state.syncedActivities = [];
-      state.readiness = null;
-      saveState();
-      renderSchedule();
-      showStatus('icuStatus', 'info', 'Synced telemetry cleared.');
-    }
-
-    /* =========================================================================
-       TRAINING ZONES CALCULATOR
-       ========================================================================= */
-    function parsePaceToSec(str) {
-      const p = String(str || '4:45').split(':').map(Number);
-      if (p.length !== 2 || isNaN(p[0]) || isNaN(p[1])) return 285;
-      return p[0] * 60 + p[1];
-    }
-
-    function fmtSecToPace(sec) {
-      const s = Math.round(sec);
-      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-    }
-
-    function saveAndRenderZones() {
-      state.zones = {
-        ftp: Number(document.getElementById('zFtp').value) || 230,
-        runPace: document.getElementById('zRunPace').value.trim() || '4:45',
-        maxHr: Number(document.getElementById('zMaxHr').value) || 192,
-        restHr: Number(document.getElementById('zRestHr').value) || 54
-      };
-      saveState();
-      renderZones();
-    }
-
-    function renderZones() {
-      const { ftp, runPace, maxHr, restHr } = state.zones;
-      document.getElementById('zFtp').value = ftp;
-      document.getElementById('zRunPace').value = runPace;
-      document.getElementById('zMaxHr').value = maxHr;
-      document.getElementById('zRestHr').value = restHr;
-
-      const bikeZones = [
-        ['Z1 Recovery', `< ${Math.round(ftp * 0.55)} W`],
-        ['Z2 Endurance', `${Math.round(ftp * 0.56)}–${Math.round(ftp * 0.75)} W`],
-        ['Z3 Tempo', `${Math.round(ftp * 0.76)}–${Math.round(ftp * 0.87)} W`],
-        ['Sweet-Spot', `${Math.round(ftp * 0.88)}–${Math.round(ftp * 0.94)} W`],
-        ['Z4 Threshold', `${Math.round(ftp * 0.95)}–${Math.round(ftp * 1.05)} W`],
-        ['Z5 VO2 Max', `${Math.round(ftp * 1.06)}–${Math.round(ftp * 1.20)} W`]
-      ];
-      document.getElementById('bikeZonesBody').innerHTML = bikeZones.map(z =>
-        `<tr><td style="font-weight:700;">${z[0]}</td><td style="text-align:right; font-weight:700; color:var(--bike-fg);">${z[1]}</td></tr>`
-      ).join('');
-
-      const tSec = parsePaceToSec(runPace);
-      const runZones = [
-        ['Z1 Easy / Rec', `> ${fmtSecToPace(tSec * 1.25)}`],
-        ['Z2 Aerobic Base', `${fmtSecToPace(tSec * 1.14)}–${fmtSecToPace(tSec * 1.24)}`],
-        ['Z3 Marathon/IM', `${fmtSecToPace(tSec * 1.06)}–${fmtSecToPace(tSec * 1.13)}`],
-        ['Z4 Threshold', `${fmtSecToPace(tSec * 0.98)}–${fmtSecToPace(tSec * 1.05)}`],
-        ['Z5 Intervals', `< ${fmtSecToPace(tSec * 0.97)}`]
-      ];
-      document.getElementById('runZonesBody').innerHTML = runZones.map(z =>
-        `<tr><td style="font-weight:700;">${z[0]}</td><td style="text-align:right; font-weight:700; color:var(--run-fg);">${z[1]}</td></tr>`
-      ).join('');
-
-      const hrr = Math.max(60, maxHr - restHr);
-      const hrAt = p => Math.round(restHr + hrr * p);
-      const hrZones = [
-        ['Z1 Recovery', `< ${hrAt(0.60)} bpm`],
-        ['Z2 Aerobic Fat-Burn', `${hrAt(0.60)}–${hrAt(0.70)} bpm`],
-        ['Z3 Tempo', `${hrAt(0.71)}–${hrAt(0.80)} bpm`],
-        ['Z4 Threshold', `${hrAt(0.81)}–${hrAt(0.90)} bpm`],
-        ['Z5 VO2 Peak', `> ${hrAt(0.90)} bpm`]
-      ];
-      document.getElementById('hrZonesBody').innerHTML = hrZones.map(z =>
-        `<tr><td style="font-weight:700;">${z[0]}</td><td style="text-align:right; font-weight:700; color:var(--gym-fg);">${z[1]}</td></tr>`
-      ).join('');
-    }
-
-    /* =========================================================================
-       BACKUP EXPORT / IMPORT & HELPERS
-       ========================================================================= */
-    function exportBackup() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `ironman-taupo-backup-${fmtISO(new Date())}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function importBackup(file) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          state = { ...structuredClone(DEFAULT_STATE), ...parsed };
-          saveState();
-          init();
-          showStatus('icuStatus', 'ok', 'Backup restored successfully!');
-        } catch (err) {
-          showStatus('icuStatus', 'err', 'Invalid JSON backup file.');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    /* Drag & Drop Setup */
-    const dz = document.getElementById('garminDropzone');
-    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
-    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
-    dz.addEventListener('drop', e => {
-      e.preventDefault();
-      dz.classList.remove('dragover');
-      if (e.dataTransfer.files && e.dataTransfer.files[0]) handleGarminFile(e.dataTransfer.files[0]);
-    });
-
-    /* =========================================================================
-       INIT
-       ========================================================================= */
-    function init() {
-      // Auto-select current week on very first visit
-      if (!localStorage.getItem(STORAGE_KEY)) {
-        const diffDays = Math.floor((new Date() - PLAN_START) / (1000 * 60 * 60 * 24));
-        state.currentWeek = Math.min(TOTAL_WEEKS, Math.max(1, Math.floor(diffDays / 7) + 1));
-      }
-
-      document.getElementById('weightDate').value = fmtISO(new Date());
-      document.getElementById('icuAthleteId').value = state.creds.icuId || '';
-      document.getElementById('icuApiKey').value = state.creds.icuKey || '';
-      document.getElementById('stravaClientId').value = state.creds.stravaId || '';
-      document.getElementById('stravaClientSecret').value = state.creds.stravaSecret || '';
-      document.getElementById('stravaRefreshToken').value = state.creds.stravaRefresh || '';
-
-      updateRaceModeButtons();
-      populateWeekDropdown();
-      renderSchedule();
-      renderGymSplit();
-      renderWeightSection();
-      renderZones();
-      updateTimerUI();
-    }
-
-    init();
+    setCountdown();
+    loadData();
   </script>
 </body>
 </html>
