@@ -1,0 +1,122 @@
+[
+  {
+    "date": "2027-01-01",
+    "type": "WeightTraining",
+    "name": "Full Body",
+    "minutes": 45,
+    "distance_km": 0,
+    "avg_hr": 106,
+    "avg_watts": null,
+    "load": 19
+  },
+  {
+    "date": "2026-12-31",
+    "type": "Run",
+    "name": "Auckland Running",
+    "minutes": 32,
+    "distance_km": 5.03,
+    "avg_hr": 155,
+    "avg_watts": null,
+    "load": 59
+  },
+  {
+    "date": "2026-12-30",
+    "type": "WeightTraining",
+    "name": "Lower Body",
+    "minutes": 42,
+    "distance_km": 0,
+    "avg_hr": 101,
+    "avg_watts": null,
+    "load": 15
+  },
+  {
+    "date": "2026-12-28",
+    "type": "Golf",
+    "name": "Auckland Golf",
+    "minutes": 150,
+    "distance_km": 8.96,
+    "avg_hr": 112,
+    "avg_watts": null,
+    "load": 71
+  },
+  {
+    "date": "2026-12-28",
+    "type": "Run",
+    "name": "Auckland Running",
+    "minutes": 46,
+    "distance_km": 7.21,
+    "avg_hr": 148,
+    "avg_watts": null,
+    "load": 68
+  },
+  {
+    "date": "2026-12-27",
+    "type": "Run",
+    "name": "Auckland Running",
+    "minutes": 40,
+    "distance_km": 6.15,
+    "avg_hr": 156,
+    "avg_watts": null,
+    "load": 77
+  },
+  {
+    "date": "2026-12-26",
+    "type": "Run",
+    "name": "Auckland Running",
+    "minutes": 45,
+    "distance_km": 7.01,
+    "avg_hr": 163,
+    "avg_watts": null,
+    "load": 91
+  },
+  {
+    "date": "2026-12-24",
+    "type": "Run",
+    "name": "Auckland Running",
+    "minutes": 40,
+    "distance_km": 6.56,
+    "avg_hr": 125,
+    "avg_watts": null,
+    "load": 81
+  },
+  {
+    "date": "2026-12-22",
+    "type": "Run",
+    "name": "Auckland Running",
+    "minutes": 34,
+    "distance_km": 5.44,
+    "avg_hr": 154,
+    "avg_watts": null,
+    "load": 60
+  },
+  {
+    "date": "2026-12-21",
+    "type": "Run",
+    "name": "Auckland Running",
+    "minutes": 36,
+    "distance_km": 6.01,
+    "avg_hr": 144,
+    "avg_watts": null,
+    "load": 71
+  },
+  {
+    "date": "2026-12-20",
+    "type": "Run",
+    "name": "Auckland Running",
+    "minutes": 2,
+    "distance_km": 0.35,
+    "avg_hr": 141,
+    "avg_watts": null,
+    "load": 3
+  },
+  {
+    "date": "2026-12-20",
+    "type": "Run",
+    "name": "Auckland Running",
+    "minutes": 10,
+    "distance_km": 1.53,
+    "avg_hr": 147,
+    "avg_watts": null,
+    "load": 14
+  }
+]

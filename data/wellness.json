@@ -1,0 +1,205 @@
+[
+  {
+    "date": "2026-12-04",
+    "weight": null,
+    "resting_hr": 53,
+    "ctl": 17.861893,
+    "atl": 7.058133
+  },
+  {
+    "date": "2026-12-05",
+    "weight": null,
+    "resting_hr": 50,
+    "ctl": 17.441633,
+    "atl": 6.11854
+  },
+  {
+    "date": "2026-12-06",
+    "weight": null,
+    "resting_hr": 54,
+    "ctl": 17.031261,
+    "atl": 5.304027
+  },
+  {
+    "date": "2026-12-07",
+    "weight": null,
+    "resting_hr": 53,
+    "ctl": 16.630545,
+    "atl": 4.597944
+  },
+  {
+    "date": "2026-12-08",
+    "weight": null,
+    "resting_hr": 55,
+    "ctl": 16.239256,
+    "atl": 3.9858558
+  },
+  {
+    "date": "2026-12-09",
+    "weight": null,
+    "resting_hr": 54,
+    "ctl": 15.857174,
+    "atl": 3.4552503
+  },
+  {
+    "date": "2026-12-10",
+    "weight": null,
+    "resting_hr": 52,
+    "ctl": 15.484081,
+    "atl": 2.99528
+  },
+  {
+    "date": "2026-12-11",
+    "weight": null,
+    "resting_hr": 52,
+    "ctl": 15.119767,
+    "atl": 2.5965421
+  },
+  {
+    "date": "2026-12-12",
+    "weight": null,
+    "resting_hr": 54,
+    "ctl": 14.764025,
+    "atl": 2.250885
+  },
+  {
+    "date": "2026-12-13",
+    "weight": null,
+    "resting_hr": 53,
+    "ctl": 14.416652,
+    "atl": 1.9512424
+  },
+  {
+    "date": "2026-12-14",
+    "weight": null,
+    "resting_hr": 50,
+    "ctl": 14.077453,
+    "atl": 1.691489
+  },
+  {
+    "date": "2026-12-15",
+    "weight": null,
+    "resting_hr": 53,
+    "ctl": 13.746234,
+    "atl": 1.4663144
+  },
+  {
+    "date": "2026-12-16",
+    "weight": null,
+    "resting_hr": 53,
+    "ctl": 13.422809,
+    "atl": 1.2711155
+  },
+  {
+    "date": "2026-12-17",
+    "weight": null,
+    "resting_hr": 53,
+    "ctl": 13.106993,
+    "atl": 1.101902
+  },
+  {
+    "date": "2026-12-18",
+    "weight": null,
+    "resting_hr": 51,
+    "ctl": 12.798607,
+    "atl": 0.9552145
+  },
+  {
+    "date": "2026-12-19",
+    "weight": null,
+    "resting_hr": 52,
+    "ctl": 12.497478,
+    "atl": 0.82805437
+  },
+  {
+    "date": "2026-12-20",
+    "weight": null,
+    "resting_hr": 52,
+    "ctl": 12.603415,
+    "atl": 2.9808977
+  },
+  {
+    "date": "2026-12-21",
+    "weight": null,
+    "resting_hr": 55,
+    "ctl": 13.977387,
+    "atl": 12.035744
+  },
+  {
+    "date": "2026-12-22",
+    "weight": null,
+    "resting_hr": 56,
+    "ctl": 15.060222,
+    "atl": 18.420847
+  },
+  {
+    "date": "2026-12-23",
+    "weight": null,
+    "resting_hr": 54,
+    "ctl": 14.70588,
+    "atl": 15.968625
+  },
+  {
+    "date": "2026-12-24",
+    "weight": null,
+    "resting_hr": 56,
+    "ctl": 16.265669,
+    "atl": 24.625738
+  },
+  {
+    "date": "2026-12-25",
+    "weight": null,
+    "resting_hr": 52,
+    "ctl": 15.882965,
+    "atl": 21.347507
+  },
+  {
+    "date": "2026-12-26",
+    "weight": null,
+    "resting_hr": 50,
+    "ctl": 17.650343,
+    "atl": 30.619793
+  },
+  {
+    "date": "2026-12-27",
+    "weight": null,
+    "resting_hr": 57,
+    "ctl": 19.04674,
+    "atl": 36.79402
+  },
+  {
+    "date": "2026-12-28",
+    "weight": null,
+    "resting_hr": 58,
+    "ctl": 21.869038,
+    "atl": 50.399895
+  },
+  {
+    "date": "2026-12-29",
+    "weight": null,
+    "resting_hr": 52,
+    "ctl": 21.354496,
+    "atl": 43.690556
+  },
+  {
+    "date": "2026-12-30",
+    "weight": null,
+    "resting_hr": 51,
+    "ctl": 20.85206,
+    "atl": 39.87121
+  },
+  {
+    "date": "2026-12-31",
+    "weight": null,
+    "resting_hr": 53,
+    "ctl": 21.749617,
+    "atl": 42.417675
+  },
+  {
+    "date": "2027-01-01",
+    "weight": 86.0,
+    "resting_hr": 55,
+    "ctl": 21.237885,
+    "atl": 39.300266
+  }
+]
