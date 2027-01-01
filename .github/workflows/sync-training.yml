@@ -21,34 +21,62 @@ jobs:
           API_KEY: ${{ secrets.INTERVALS_API_KEY }}
         run: |
           mkdir -p data
+          ATHLETE_ID=$(printf '%s' "$ATHLETE_ID" | tr -d '[:space:]')
+          API_KEY=$(printf '%s' "$API_KEY" | tr -d '[:space:]')
+
+          if [ -z "$API_KEY" ]; then
+            echo "ERROR: INTERVALS_API_KEY secret is empty or missing."
+            exit 1
+          fi
+          if [ -z "$ATHLETE_ID" ]; then
+            ATHLETE_ID="0"
+          fi
+
           NEWEST=$(date -u +%Y-%m-%d)
           OLDEST=$(date -u -d "28 days ago" +%Y-%m-%d)
 
-          # Fetch activities and keep ONLY safe summary fields (strips GPS/location)
-          curl -s -u "API_KEY:${API_KEY}" \
-            "https://intervals.icu/api/v1/athlete/${ATHLETE_ID}/activities?oldest=${OLDEST}&newest=${NEWEST}" \
-            | jq '[.[] | {
-                date: (.start_date_local // "" | .[0:10]),
-                type: .type,
-                name: .name,
-                minutes: ((.moving_time // 0) / 60 | round),
-                distance_km: (((.distance // 0) / 1000) * 100 | round / 100),
-                avg_hr: .average_heartrate,
-                avg_watts: .icu_average_watts,
-                load: .icu_training_load
-              }]' > data/activities.json
+          # 1. Fetch activities and verify HTTP 200
+          ACT_CODE=$(curl -sS -o /tmp/raw_activities.json -w "%{http_code}" \
+            -u "API_KEY:${API_KEY}" \
+            "https://intervals.icu/api/v1/athlete/${ATHLETE_ID}/activities?oldest=${OLDEST}&newest=${NEWEST}")
+          echo "Activities HTTP status: ${ACT_CODE}"
+          if [ "$ACT_CODE" != "200" ]; then
+            echo "Activities API failed:"
+            cat /tmp/raw_activities.json
+            exit 1
+          fi
 
-          # Fetch wellness (weight, CTL, ATL, resting HR)
-          curl -s -u "API_KEY:${API_KEY}" \
-            "https://intervals.icu/api/v1/athlete/${ATHLETE_ID}/wellness?oldest=${OLDEST}&newest=${NEWEST}" \
-            | jq '[.[] | {
-                date: .id,
-                weight: .weight,
-                resting_hr: .restingHR,
-                ctl: .ctl,
-                atl: .atl
-              }]' > data/wellness.json
+          jq '[.[] | {
+            date: (.start_date_local // "" | .[0:10]),
+            type: .type,
+            name: .name,
+            minutes: ((.moving_time // 0) / 60 | round),
+            distance_km: (((.distance // 0) / 1000) * 100 | round / 100),
+            avg_hr: .average_heartrate,
+            avg_watts: .icu_average_watts,
+            load: .icu_training_load
+          }]' /tmp/raw_activities.json > data/activities.json
 
+          # 2. Fetch wellness and verify HTTP 200
+          WELL_CODE=$(curl -sS -o /tmp/raw_wellness.json -w "%{http_code}" \
+            -u "API_KEY:${API_KEY}" \
+            "https://intervals.icu/api/v1/athlete/${ATHLETE_ID}/wellness?oldest=${OLDEST}&newest=${NEWEST}")
+          echo "Wellness HTTP status: ${WELL_CODE}"
+          if [ "$WELL_CODE" != "200" ]; then
+            echo "Wellness API failed:"
+            cat /tmp/raw_wellness.json
+            exit 1
+          fi
+
+          jq '[.[] | {
+            date: .id,
+            weight: .weight,
+            resting_hr: .restingHR,
+            ctl: .ctl,
+            atl: .atl
+          }]' /tmp/raw_wellness.json > data/wellness.json
+
+          echo "Synced $(jq length data/activities.json) activities and $(jq length data/wellness.json) wellness days."
           echo "{\"updated_at\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}" > data/meta.json
 
       - name: Commit updated data
