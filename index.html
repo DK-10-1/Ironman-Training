@@ -622,4 +622,1044 @@
     .act-main { flex: 1; min-width: 0; }
     .act-title {
       font-size: 14px;
-      font-weight: 70
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .act-sub {
+      font-size: 12px;
+      color: var(--ink-2);
+      margin-top: 2px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .act-metrics {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .metric-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* Chart Container */
+    .chart-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .legend-items { display: flex; gap: 14px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .chart-svg { width: 100%; height: auto; display: block; overflow: visible; }
+
+    /* Wellness Table */
+    .well-row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr 0.8fr 0.8fr;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12.5px;
+    }
+    .well-row.head {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-3);
+      padding-top: 2px;
+    }
+    .well-row:last-child { border-bottom: 0; }
+    .num-right { text-align: right; font-family: var(--font-mono); font-weight: 600; }
+
+    /* Coach Brief */
+    .brief-box {
+      width: 100%;
+      min-height: 270px;
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      resize: vertical;
+    }
+    .btn-primary {
+      border: 0;
+      background: var(--brand);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--brand-deep); }
+    .btn-primary:active { transform: scale(0.97); }
+
+    /* Inline Weight Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 21, 28, 0.42);
+      backdrop-filter: blur(6px);
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-float);
+      border: 1px solid var(--line);
+    }
+    .modal-input {
+      width: 100%;
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line-strong);
+      margin: 12px 0 14px;
+      outline: none;
+    }
+    .modal-input:focus { border-color: var(--brand); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .btn-ghost {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+
+    /* Floating Bottom Navigation Dock */
+    .dock-wrap {
+      position: fixed;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+    .dock {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(17, 21, 28, 0.1);
+      border-radius: 22px;
+      padding: 6px;
+      box-shadow: var(--shadow-float);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .dock button {
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      border-radius: 16px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .dock button svg { width: 20px; height: 20px; stroke-width: 2; }
+    .dock button.active {
+      background: var(--brand);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px -4px rgba(12, 69, 87, 0.55);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: var(--ink);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 70;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 520px) {
+      .header-inner { padding: 10px 14px; }
+      main { padding: 14px; }
+      .card { padding: 14px; }
+      .kpi-val { font-size: 22px; }
+      .act-item { flex-wrap: wrap; }
+      .act-metrics { width: 100%; justify-content: flex-start; padding-left: 52px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38">
+            <defs>
+              <linearGradient id="taupoGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#135D73"/>
+                <stop offset="100%" stop-color="#0B3B4C"/>
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" fill="url(#taupoGrad)"/>
+            <path d="M13 37l10.5-11.5L30 17l6.2 7.2 4.2-2.2L51 37h-6.4l-6.2-8.4-4.2 5.2 5 3.2h-9.6l-3.1-7.2-5.3 7.2H13z" fill="#FFFFFF"/>
+            <path d="M10 43.2c8.5-4.2 15.8-4.2 23-1.2 7.2 3 14.2 2.8 21-1.2" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" fill="none"/>
+            <path d="M15.5 48.5c7-3.2 13.5-3.2 19.5-.4 6 2.8 11.5 2.2 16-1" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.88"/>
+            <path d="M43.5 14.5l2.3 4.3 4.3 2.3-4.3 2.3-2.3 4.3-2.3-4.3-4.3-2.3 4.3-2.3z" fill="#DF5A3F"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Taupō 2028</div>
+          <div class="sync-pill">
+            <span class="pulse-dot" id="syncDot"></span>
+            <span id="syncStatus">Connecting...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="segmented" role="group" aria-label="Race distance">
+          <button type="button" id="mode703" class="active">70.3</button>
+          <button type="button" id="mode1406">140.6</button>
+        </div>
+        <button class="icon-btn" id="refreshBtn" type="button" title="Refresh synced JSON" aria-label="Refresh synced data">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+            <polyline points="21 3 21 9 15 9"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Bento KPIs -->
+    <section class="bento">
+      <div class="card card-hero">
+        <div class="kpi-top">
+          <span class="kpi-label">Race Countdown</span>
+          <span class="status-chip chip-hero mono" id="raceBadge">70.3</span>
+        </div>
+        <div class="kpi-val"><span id="countdown">--</span><span class="kpi-unit">days</span></div>
+        <div class="kpi-sub" id="raceSub">Sat, 4 Mar 2028 · Taupō</div>
+        <div class="mini-track"><div class="mini-fill" id="countdownBar" style="width: 0%"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="kpi-top">
+          <span class="kpi-label">7d Volume</span>
+          <span class="status-chip chip-neutral mono" id="volTargetLabel">11h goal</span>
+        </div>
+        <div class="vol-row">
+          <div>
+            <div class="kpi-val"><span id="weekVol">0.0</span><span class="kpi-unit">h</span></div>
+            <div class="kpi-sub" id="weekCount">0 synced sessions</div>
+          </div>
+          <div class="ring-wrap" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 48 48">
+              <circle cx="24" cy="24" r="19" fill="none" stroke="rgba(17,21,28,0.08)" stroke-width="5"/>
+              <circle id="volRing" cx="24" cy="24" r="19" fill="none" stroke="#0C4557" stroke-width="5" stroke-linecap="round" stroke-dasharray="119.38" stroke-dashoffset="119.38"/>
+            </svg>
+            <span class="ring-pct" id="volPct">0%</span>
+          </div>
+        </div>
+        <div class="mini-track" id="mixBar" title="7d discipline mix"></div>
+      </div>
+
+      <div class="card">
+        <div class="kpi-top">
+          <span class="kpi-label">Fitness · CTL</span>
+          <span class="status-chip chip-neutral" id="formBadge">--</span>
+        </div>
+        <div class="kpi-val" id="ctlVal">--</div>
+        <div class="kpi-sub mono" id="tsbVal">ATL -- · TSB --</div>
+        <div class="kpi-sub mono" id="rhrVal" style="margin-top:3px;color:var(--ink-3);">RHR -- bpm</div>
+      </div>
+
+      <div class="card">
+        <div class="kpi-top">
+          <span class="kpi-label">Body Recomp</span>
+          <button class="micro-action" id="logWeightBtn" type="button">Log kg</button>
+        </div>
+        <div class="kpi-val" id="weightVal">--<span class="kpi-unit">kg</span></div>
+        <div class="kpi-sub" id="weightSub">Goal &le;70.0 kg (from 86)</div>
+        <div class="mini-track"><div class="mini-fill" id="weightBar" style="width: 0%; background: var(--c-run);"></div></div>
+      </div>
+    </section>
+
+    <!-- Tab 1: Schedule -->
+    <section id="tab-today" class="card">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Weekly Blueprint</h2>
+          <div class="section-meta" id="weekRangeLabel">Tap any day to check off sessions</div>
+        </div>
+        <button class="micro-action" id="resetChecksBtn" type="button">Reset week</button>
+      </div>
+
+      <div class="cal-strip" id="calStrip"></div>
+
+      <div class="day-summary">
+        <div class="day-badges">
+          <strong id="dayHeading" style="font-size:14px;">Monday</strong>
+          <span class="day-context" id="dayContext">Office · 4:00 AM</span>
+        </div>
+        <span class="mono" id="dayProgress" style="font-size:12px;font-weight:700;color:var(--ink-2);">0 / 0 done</span>
+      </div>
+
+      <div class="session-list" id="todayList"></div>
+    </section>
+
+    <!-- Tab 2: Activities -->
+    <section id="tab-week" class="card hidden">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Synced Activities</h2>
+          <div class="section-meta" id="actMeta">Last 28 days from Garmin via Intervals.icu</div>
+        </div>
+      </div>
+      <div class="filter-row" id="actFilters"></div>
+      <div id="activitiesList"></div>
+    </section>
+
+    <!-- Tab 3: Fitness Trends -->
+    <section id="tab-fitness" class="card hidden">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Load &amp; Readiness</h2>
+          <div class="section-meta">28-day Fitness (CTL) vs Fatigue (ATL)</div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <div class="chart-legend">
+          <div class="legend-items">
+            <span><i class="legend-dot" style="background:var(--brand);"></i>Fitness (CTL)</span>
+            <span><i class="legend-dot" style="background:var(--ember);"></i>Fatigue (ATL)</span>
+          </div>
+          <span class="mono" id="chartSpan" style="font-size:11px;color:var(--ink-3);">--</span>
+        </div>
+        <div id="trendChart"></div>
+      </div>
+
+      <div class="well-row head">
+        <div>Date</div>
+        <div class="num-right">RHR</div>
+        <div class="num-right">CTL</div>
+        <div class="num-right">ATL</div>
+        <div class="num-right">TSB</div>
+      </div>
+      <div id="wellnessList"></div>
+    </section>
+
+    <!-- Tab 4: Coach Brief -->
+    <section id="tab-brief" class="card hidden">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Weekly Coach Brief</h2>
+          <div class="section-meta">Structured 7-day export ready for check-ins</div>
+        </div>
+        <button class="btn-primary" id="copyBriefBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          Copy Brief
+        </button>
+      </div>
+      <textarea class="brief-box" id="briefText" readonly></textarea>
+    </section>
+  </main>
+
+  <!-- Floating Bottom Dock -->
+  <div class="dock-wrap">
+    <nav class="dock" aria-label="Primary navigation">
+      <button data-tab="today" class="active" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Schedule
+      </button>
+      <button data-tab="week" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Activities
+      </button>
+      <button data-tab="fitness" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>
+        Trends
+      </button>
+      <button data-tab="brief" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        Brief
+      </button>
+    </nav>
+  </div>
+
+  <!-- Weight Quick-Log Modal -->
+  <div class="modal-backdrop hidden" id="weightModal" role="dialog" aria-modal="true" aria-labelledby="weightModalTitle">
+    <div class="modal-card">
+      <h3 id="weightModalTitle" style="margin:0;font-size:16px;font-weight:800;">Log Current Weight</h3>
+      <div style="font-size:12.5px;color:var(--ink-2);margin-top:4px;">Saved locally on this device until Intervals.icu syncs weight.</div>
+      <input class="modal-input" id="weightInput" type="number" step="0.1" min="40" max="150" placeholder="e.g. 84.5">
+      <div class="modal-actions">
+        <button class="btn-ghost" id="closeWeightBtn" type="button">Cancel</button>
+        <button class="btn-primary" id="saveWeightBtn" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const DAY_META = {
+      Mon: { full: 'Monday',    ctx: 'Office · 4:00 AM start' },
+      Tue: { full: 'Tuesday',   ctx: 'Office · 4:00 AM start' },
+      Wed: { full: 'Wednesday', ctx: 'WFH · Flexible block' },
+      Thu: { full: 'Thursday',  ctx: 'WFH · 5:30 AM start' },
+      Fri: { full: 'Friday',    ctx: 'Office · 4:00 AM start' },
+      Sat: { full: 'Saturday',  ctx: 'Weekend · Long Bike + Brick' },
+      Sun: { full: 'Sunday',    ctx: 'Weekend · Long Run + Swim' }
+    };
+
+    const SCHEDULE = {
+      Mon: [
+        { time: '4:00 AM', type: 'Bike',  title: 'Indoor Bike 1 — Easy Zone 2', note: 'Aerobic base spin before commute', dur: '50m', sync: true },
+        { time: '5:00 PM', type: 'Gym',   title: 'Gym 1 — Upper Body + Abs (v3.0)', note: 'Strength & posture focus', dur: '50m', sync: false },
+        { time: '6:00 PM', type: 'Swim',  title: 'Swim 3 [Ramp-Up] — Easy Aerobic / Pull', note: 'Optional ramp-up block', dur: '40m', sync: true },
+        { time: '6:45 PM', type: 'Sauna', title: 'Sauna / Steam Recovery', note: '5:55 PM on base weeks', dur: '15m', sync: false }
+      ],
+      Tue: [
+        { time: '4:00 AM', type: 'Run',    title: 'Run 1 — Quality / Tempo', note: 'Controlled threshold efforts', dur: '45–50m', sync: true },
+        { time: '5:30 PM', type: 'Boxing', title: 'Boxing 1 — Fixed Class', note: 'Conditioning & footwork', dur: '45m', sync: false }
+      ],
+      Wed: [
+        { time: '4:00 PM', type: 'Gym',   title: 'Gym 2 — Lower Body + Obliques (v3.0)', note: 'Single-leg stability & core', dur: '55–60m', sync: false },
+        { time: '5:15 PM', type: 'Swim',  title: 'Swim 1 — Technique & Drills', note: 'Catch, rotation & breathing', dur: '40–45m', sync: true },
+        { time: '6:05 PM', type: 'Sauna', title: 'Sauna / Steam Recovery', note: 'Heat adaptation & unwind', dur: '15m', sync: false }
+      ],
+      Thu: [
+        { time: '5:30 AM', type: 'Run',    title: 'Run 2 — Easy Aerobic Flush', note: 'Strict Z2 conversational pace', dur: '45m', sync: true },
+        { time: '5:30 PM', type: 'Boxing', title: 'Boxing 2 — Fixed Class', note: 'Technique & high-output rounds', dur: '45m', sync: false }
+      ],
+      Fri: [
+        { time: '4:00 AM', type: 'Bike',  title: 'Indoor Bike 2 — Sweet Spot / Tempo', note: 'Sustained cadence blocks', dur: '55m', sync: true },
+        { time: '5:00 PM', type: 'Gym',   title: 'Gym 3 — Full Body + Abs', note: 'Moderate legs ahead of Saturday', dur: '50m', sync: false },
+        { time: '5:55 PM', type: 'Sauna', title: 'Sauna / Steam Recovery', note: 'Finish before 6:45 PM', dur: '15–20m', sync: false }
+      ],
+      Sat: [
+        { time: '7:00 AM', type: 'Bike', title: 'Indoor Bike 3 — Long Ride', note: '6:00 AM start in 140.6 peak', dur: '2–4.5h', sync: true },
+        { time: '9:30 AM', type: 'Run',  title: 'Brick Run Off the Bike', note: 'Quick transition, steady rhythm', dur: '15–25m', sync: true },
+        { time: '2:00 PM', type: 'Golf', title: 'Golf 1 — 9–18 Holes', note: 'Active recovery & social round', dur: '2–4.5h', sync: false }
+      ],
+      Sun: [
+        { time: '7:00 AM', type: 'Run',   title: 'Run 3 — Long Run', note: 'Build aerobic durability', dur: '75–120m', sync: true },
+        { time: '1:00 PM', type: 'Swim',  title: 'Swim 2 — Steady Aerobic', note: 'Continuous rhythm sets', dur: '50–60m', sync: true },
+        { time: '2:05 PM', type: 'Sauna', title: 'Sauna / Steam Recovery', note: 'Reset for Monday 4:00 AM', dur: '15–20m', sync: false }
+      ]
+    };
+
+    const SPORT_ICONS = {
+      Bike:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>',
+      Run:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-6 2 2 2 4"/><path d="M10 15l2-5 3 2 3-2"/><path d="M6 12l3-2 3 0"/></svg>',
+      Swim:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M2 20c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><circle cx="16" cy="7" r="2"/><path d="M7 12l4-3 3 2 3-1"/></svg>',
+      Gym:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11"/><path d="M17.5 6.5v11"/><path d="M3 9.5v5"/><path d="M21 9.5v5"/><path d="M6.5 12h11"/></svg>',
+      Boxing: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V8a5 5 0 0 0-5-5H9a4 4 0 0 0-4 4v5a6 6 0 0 0 6 6h2a5 5 0 0 0 5-5z"/><path d="M9 18v3h6v-3"/></svg>',
+      Golf:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v16"/><path d="M10 3l8 3.5L10 10"/><ellipse cx="10" cy="19.5" rx="6" ry="2"/></svg>',
+      Sauna:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M12 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M16 18c0-2 2-3 2-5s-2-3-2-5"/></svg>'
+    };
+
+    const STORAGE_CHECKS = 'taupo_checks_v3';
+    const STORAGE_WEIGHT = 'taupo_manual_weight_v1';
+    const STORAGE_MODE = 'taupo_race_mode_v1';
+
+    let raceMode = localStorage.getItem(STORAGE_MODE) || '70.3';
+    let selectedDay = DAYS[(new Date().getDay() + 6) % 7];
+    let actFilter = 'All';
+    let activities = [];
+    let wellness = [];
+
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    function localISO(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getCurrentWeekDates() {
+      const now = new Date();
+      const mondayOffset = (now.getDay() + 6) % 7;
+      const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - mondayOffset);
+      const map = {};
+      DAYS.forEach((name, i) => {
+        const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+        map[name] = { date: d, iso: localISO(d), dom: d.getDate() };
+      });
+      return map;
+    }
+
+    function normalizeSport(raw) {
+      const t = (raw || '').toLowerCase();
+      if (t.includes('ride') || t.includes('bike') || t.includes('cycl')) return 'Bike';
+      if (t.includes('run')) return 'Run';
+      if (t.includes('swim')) return 'Swim';
+      if (t.includes('golf')) return 'Golf';
+      if (t.includes('box')) return 'Boxing';
+      if (t.includes('weight') || t.includes('strength') || t.includes('gym') || t.includes('workout')) return 'Gym';
+      return 'Gym';
+    }
+
+    function loadChecks() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_CHECKS) || '{}'); } catch { return {}; }
+    }
+    function saveChecks(obj) { localStorage.setItem(STORAGE_CHECKS, JSON.stringify(obj)); }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function updateCountdown() {
+      const race = new Date('2028-03-04T07:00:00+13:00');
+      const start = new Date('2026-11-01T00:00:00+13:00');
+      const now = new Date();
+      const days = Math.max(0, Math.ceil((race - now) / 86400000));
+      const pct = Math.min(100, Math.max(2, ((now - start) / (race - start)) * 100));
+
+      document.getElementById('countdown').textContent = days;
+      document.getElementById('countdownBar').style.width = pct.toFixed(1) + '%';
+      document.getElementById('raceBadge').textContent = raceMode;
+      document.getElementById('raceSub').textContent = raceMode === '140.6'
+        ? 'Sat, 4 Mar 2028 · Full 226 km'
+        : 'Sat, 4 Mar 2028 · Half 113 km';
+      document.getElementById('volTargetLabel').textContent = raceMode === '140.6' ? '13h goal' : '11h goal';
+      document.getElementById('mode703').classList.toggle('active', raceMode === '70.3');
+      document.getElementById('mode1406').classList.toggle('active', raceMode === '140.6');
+    }
+
+    function findDayMatch(dayIso, sportType) {
+      return activities.find(a => a.date === dayIso && normalizeSport(a.type) === sportType) || null;
+    }
+
+    function renderSchedule() {
+      const weekDates = getCurrentWeekDates();
+      const todayIso = localISO(new Date());
+      const checks = loadChecks();
+
+      const monD = weekDates.Mon.date;
+      const sunD = weekDates.Sun.date;
+      const fmtShort = d => d.toLocaleDateString('en-NZ', { day: 'numeric', month: 'short' });
+      document.getElementById('weekRangeLabel').textContent = `${fmtShort(monD)} – ${fmtShort(sunD)}`;
+
+      const strip = document.getElementById('calStrip');
+      strip.innerHTML = '';
+      DAYS.forEach(d => {
+        const info = weekDates[d];
+        const items = SCHEDULE[d] || [];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cal-day'
+          + (d === selectedDay ? ' active' : '')
+          + (info.iso === todayIso ? ' today-ring' : '');
+
+        const dotsHtml = items.map((s, idx) => {
+          const key = `${info.iso}-${idx}`;
+          const done = Boolean(checks[key] || findDayMatch(info.iso, s.type));
+          return `<span class="dot${done ? ' done' : ''}"></span>`;
+        }).join('');
+
+        btn.innerHTML = `<span class="dow">${d}</span><span class="dom">${info.dom}</span><div class="dots">${dotsHtml}</div>`;
+        btn.onclick = () => { selectedDay = d; renderSchedule(); };
+        strip.appendChild(btn);
+      });
+
+      const dayInfo = weekDates[selectedDay];
+      const items = SCHEDULE[selectedDay] || [];
+      let doneCount = 0;
+
+      const list = document.getElementById('todayList');
+      list.innerHTML = '';
+
+      items.forEach((s, idx) => {
+        const key = `${dayInfo.iso}-${idx}`;
+        const matched = findDayMatch(dayInfo.iso, s.type);
+        const isManual = checks[key];
+        const isDone = isManual !== undefined ? Boolean(isManual) : Boolean(matched);
+        if (isDone) doneCount++;
+
+        const card = document.createElement('div');
+        card.className = `session-card d-${s.type}` + (isDone ? ' is-done' : '');
+
+        const cb = document.createElement('button');
+        cb.type = 'button';
+        cb.className = 'check-btn' + (isDone ? ' checked' : '');
+        cb.setAttribute('aria-label', `Mark ${s.title} complete`);
+        cb.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+        cb.onclick = () => {
+          const next = loadChecks();
+          next[key] = !isDone;
+          saveChecks(next);
+          renderSchedule();
+        };
+
+        const matchHtml = matched
+          ? `<div class="sync-match">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Synced · ${matched.minutes || 0}m${matched.avg_hr ? ' · ' + Math.round(matched.avg_hr) + ' bpm' : ''}
+            </div>`
+          : '';
+
+        const body = document.createElement('div');
+        body.className = 'session-body';
+        body.innerHTML = `
+          <div class="session-top">
+            <div class="session-pills">
+              <span class="time-chip">${esc(s.time)}</span>
+              <span class="sport-pill">${SPORT_ICONS[s.type] || ''}${esc(s.type)}</span>
+            </div>
+            <span class="dur-chip">${esc(s.dur)}</span>
+          </div>
+          <div class="session-title">${esc(s.title)}</div>
+          <div class="session-note">${esc(s.note)}</div>
+          ${matchHtml}
+        `;
+
+        card.append(cb, body);
+        list.appendChild(card);
+      });
+
+      document.getElementById('dayHeading').textContent = `${DAY_META[selectedDay].full}, ${fmtShort(dayInfo.date)}`;
+      document.getElementById('dayContext').textContent = DAY_META[selectedDay].ctx;
+      document.getElementById('dayProgress').textContent = `${doneCount} / ${items.length} done`;
+    }
+
+    function renderKPIs() {
+      const cutoffDate = new Date();
+      cutoffDate.setDate(cutoffDate.getDate() - 6);
+      const cutoff = localISO(cutoffDate);
+
+      const recentActs = activities.filter(a => (a.date || '') >= cutoff);
+      const totalMins = recentActs.reduce((sum, a) => sum + (Number(a.minutes) || 0), 0);
+      const hrs = totalMins / 60;
+      const targetHrs = raceMode === '140.6' ? 13 : 11;
+      const pct = Math.min(100, Math.round((hrs / targetHrs) * 100));
+
+      document.getElementById('weekVol').textContent = hrs.toFixed(1);
+      document.getElementById('weekCount').textContent = `${recentActs.length} synced session${recentActs.length === 1 ? '' : 's'}`;
+      document.getElementById('volPct').textContent = pct + '%';
+      const circ = 119.38;
+      document.getElementById('volRing').style.strokeDashoffset = (circ - (circ * pct / 100)).toFixed(2);
+
+      // Discipline breakdown bar
+      const bySport = {};
+      recentActs.forEach(a => {
+        const sp = normalizeSport(a.type);
+        bySport[sp] = (bySport[sp] || 0) + (Number(a.minutes) || 0);
+      });
+      const colorMap = { Bike: 'var(--c-bike)', Run: 'var(--c-run)', Swim: 'var(--c-swim)', Gym: 'var(--c-gym)', Golf: 'var(--c-golf)', Boxing: 'var(--c-boxing)' };
+      const mixBar = document.getElementById('mixBar');
+      mixBar.innerHTML = '';
+      if (totalMins > 0) {
+        Object.entries(bySport).forEach(([sp, m]) => {
+          const seg = document.createElement('div');
+          seg.style.width = ((m / totalMins) * 100).toFixed(1) + '%';
+          seg.style.background = colorMap[sp] || 'var(--brand)';
+          seg.title = `${sp}: ${m}m`;
+          mixBar.appendChild(seg);
+        });
+      }
+
+      // Wellness & Readiness
+      const wellDesc = [...wellness].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      const latest = wellDesc.find(w => w.ctl != null) || wellDesc[0];
+      if (latest && latest.ctl != null) {
+        const ctl = Number(latest.ctl);
+        const atl = Number(latest.atl || 0);
+        const tsb = ctl - atl;
+        document.getElementById('ctlVal').textContent = ctl.toFixed(1);
+        document.getElementById('tsbVal').textContent = `ATL ${atl.toFixed(1)} · TSB ${tsb >= 0 ? '+' : ''}${tsb.toFixed(1)}`;
+        document.getElementById('rhrVal').textContent = `RHR ${latest.resting_hr ?? '--'} bpm`;
+
+        const badge = document.getElementById('formBadge');
+        if (tsb > 5) { badge.textContent = 'Fresh'; badge.className = 'status-chip chip-good'; }
+        else if (tsb >= -10) { badge.textContent = 'Optimal'; badge.className = 'status-chip chip-good'; }
+        else if (tsb >= -22) { badge.textContent = 'Building'; badge.className = 'status-chip chip-warn'; }
+        else { badge.textContent = 'Fatigued'; badge.className = 'status-chip chip-bad'; }
+      }
+
+      // Body Recomp Weight (Synced or Manual fallback)
+      const syncedW = wellDesc.find(w => w.weight != null && Number(w.weight) > 0);
+      const manualW = parseFloat(localStorage.getItem(STORAGE_WEIGHT) || '');
+      const currentW = syncedW ? Number(syncedW.weight) : (!isNaN(manualW) ? manualW : null);
+
+      if (currentW != null) {
+        document.getElementById('weightVal').innerHTML = `${currentW.toFixed(1)}<span class="kpi-unit">kg</span>`;
+        const lost = Math.max(0, 86 - currentW);
+        const pctW = Math.min(100, Math.max(0, (lost / (86 - 70)) * 100));
+        const rem = Math.max(0, currentW - 70);
+        document.getElementById('weightBar').style.width = pctW.toFixed(1) + '%';
+        document.getElementById('weightSub').textContent = rem > 0
+          ? `${rem.toFixed(1)} kg to target (${syncedW ? 'Synced' : 'Manual'})`
+          : 'Target reached!';
+      } else {
+        document.getElementById('weightVal').innerHTML = `--<span class="kpi-unit">kg</span>`;
+        document.getElementById('weightBar').style.width = '0%';
+        document.getElementById('weightSub').textContent = 'Tap "Log kg" · Goal ≤70.0 kg';
+      }
+
+      // Build Coach Brief
+      const sportSummary = Object.entries(bySport)
+        .sort((a, b) => b[1] - a[1])
+        .map(([sp, m]) => `${sp} ${(m / 60).toFixed(1)}h`)
+        .join(' · ') || 'None';
+
+      const ctlLine = latest && latest.ctl != null
+        ? `CTL ${Number(latest.ctl).toFixed(1)} | ATL ${Number(latest.atl || 0).toFixed(1)} | TSB ${(Number(latest.ctl) - Number(latest.atl || 0)).toFixed(1)} | RHR ${latest.resting_hr ?? '-'} bpm`
+        : 'CTL/ATL unavailable';
+
+      const lines = [
+        `TAUPŌ 2028 (${raceMode}) — 7-DAY COACH BRIEF`,
+        `Window: ${cutoff} to ${localISO(new Date())}`,
+        `Volume: ${hrs.toFixed(1)}h / ${targetHrs}h target (${recentActs.length} sessions)`,
+        `Split:  ${sportSummary}`,
+        `Load:   ${ctlLine}`,
+        `Weight: ${currentW != null ? currentW.toFixed(1) + ' kg' : 'Not logged'} (Goal: <=70.0 kg)`,
+        '',
+        'SESSIONS:',
+        ...(recentActs.length
+          ? recentActs.map(a => `- ${a.date} | ${normalizeSport(a.type).padEnd(5)} | ${a.minutes || 0}m | ${a.distance_km ? a.distance_km + ' km | ' : ''}HR ${a.avg_hr ? Math.round(a.avg_hr) : '-'} | Load ${a.load ?? '-'} | ${a.name || a.type}`)
+          : ['- No synced sessions in the last 7 days'])
+      ];
+      document.getElementById('briefText').value = lines.join('\n');
+    }
+
+    function renderActivities() {
+      const counts = { All: activities.length };
+      activities.forEach(a => {
+        const sp = normalizeSport(a.type);
+        counts[sp] = (counts[sp] || 0) + 1;
+      });
+      const filterOrder = ['All', 'Run', 'Bike', 'Swim', 'Gym', 'Golf', 'Boxing'].filter(k => k === 'All' || counts[k]);
+
+      const filterRow = document.getElementById('actFilters');
+      filterRow.innerHTML = '';
+      filterOrder.forEach(f => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-pill' + (actFilter === f ? ' active' : '');
+        btn.textContent = `${f} (${counts[f] || 0})`;
+        btn.onclick = () => { actFilter = f; renderActivities(); };
+        filterRow.appendChild(btn);
+      });
+
+      const list = document.getElementById('activitiesList');
+      const filtered = actFilter === 'All'
+        ? activities
+        : activities.filter(a => normalizeSport(a.type) === actFilter);
+
+      if (!filtered.length) {
+        list.innerHTML = '<div style="padding:20px 0;color:var(--ink-3);font-size:13px;">No synced activities found for this filter.</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.slice(0, 35).map(a => {
+        const sp = normalizeSport(a.type);
+        const dist = Number(a.distance_km) > 0 ? `<span class="metric-tag">${Number(a.distance_km).toFixed(1)} km</span>` : '';
+        const hr = a.avg_hr ? `<span class="metric-tag">${Math.round(a.avg_hr)} bpm</span>` : '';
+        const watts = a.avg_watts ? `<span class="metric-tag">${Math.round(a.avg_watts)} W</span>` : '';
+        const load = a.load ? `<span class="metric-tag">Load ${Math.round(a.load)}</span>` : '';
+        return `
+          <div class="act-item d-${sp}">
+            <div class="act-icon">${SPORT_ICONS[sp] || SPORT_ICONS.Gym}</div>
+            <div class="act-main">
+              <div class="act-title">${esc(a.name || a.type || 'Workout')}</div>
+              <div class="act-sub">
+                <span class="mono">${esc(a.date || '')}</span>
+                <span>·</span>
+                <span>${esc(a.type || sp)}</span>
+              </div>
+            </div>
+            <div class="act-metrics">
+              <span class="metric-tag">${a.minutes || 0}m</span>
+              ${dist}${hr}${watts}${load}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTrends() {
+      const wellAsc = [...wellness]
+        .filter(w => w.ctl != null || w.atl != null)
+        .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+
+      const chartEl = document.getElementById('trendChart');
+      if (wellAsc.length < 2) {
+        chartEl.innerHTML = '<div style="padding:24px 0;text-align:center;color:var(--ink-3);font-size:13px;">Need at least 2 days of wellness data to plot trends.</div>';
+      } else {
+        document.getElementById('chartSpan').textContent = `${wellAsc[0].date.slice(5)} → ${wellAsc[wellAsc.length - 1].date.slice(5)}`;
+        const W = 640, H = 180, padL = 32, padR = 12, padT = 14, padB = 26;
+        const vals = wellAsc.flatMap(w => [Number(w.ctl || 0), Number(w.atl || 0)]);
+        const maxV = Math.max(10, Math.ceil(Math.max(...vals) / 10) * 10);
+        const minV = 0;
+
+        const xAt = i => padL + (i / (wellAsc.length - 1)) * (W - padL - padR);
+        const yAt = v => padT + (1 - (v - minV) / (maxV - minV)) * (H - padT - padB);
+
+        const ctlPts = wellAsc.map((w, i) => [xAt(i), yAt(Number(w.ctl || 0))]);
+        const atlPts = wellAsc.map((w, i) => [xAt(i), yAt(Number(w.atl || 0))]);
+        const toPath = pts => pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+        const areaPath = `${toPath(ctlPts)} L${ctlPts[ctlPts.length - 1][0].toFixed(1)},${(H - padB)} L${ctlPts[0][0].toFixed(1)},${(H - padB)} Z`;
+
+        const ticks = [0, Math.round(maxV / 2), maxV];
+        const gridSvg = ticks.map(t => {
+          const y = yAt(t).toFixed(1);
+          return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(17,21,28,0.08)" stroke-dasharray="3 4"/>
+                  <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" font-size="10" fill="#848E9E" font-family="JetBrains Mono, monospace">${t}</text>`;
+        }).join('');
+
+        const xIdxs = [0, Math.floor((wellAsc.length - 1) / 2), wellAsc.length - 1];
+        const xLabels = xIdxs.map(i => `<text x="${xAt(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="#848E9E" font-family="JetBrains Mono, monospace">${wellAsc[i].date.slice(5)}</text>`).join('');
+
+        const lastC = ctlPts[ctlPts.length - 1];
+        const lastA = atlPts[atlPts.length - 1];
+
+        chartEl.innerHTML = `
+          <svg class="chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id="ctlArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0C4557" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#0C4557" stop-opacity="0.0"/>
+              </linearGradient>
+            </defs>
+            ${gridSvg}
+            ${xLabels}
+            <path d="${areaPath}" fill="url(#ctlArea)"/>
+            <path d="${toPath(atlPts)}" fill="none" stroke="#DF5A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+            <path d="${toPath(ctlPts)}" fill="none" stroke="#0C4557" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="${lastA[0].toFixed(1)}" cy="${lastA[1].toFixed(1)}" r="3.8" fill="#DF5A3F" stroke="#fff" stroke-width="1.5"/>
+            <circle cx="${lastC[0].toFixed(1)}" cy="${lastC[1].toFixed(1)}" r="4.2" fill="#0C4557" stroke="#fff" stroke-width="1.6"/>
+          </svg>
+        `;
+      }
+
+      const wellDesc = [...wellness].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      const list = document.getElementById('wellnessList');
+      if (!wellDesc.length) {
+        list.innerHTML = '<div style="padding:16px 0;color:var(--ink-3);font-size:13px;">No wellness entries found.</div>';
+        return;
+      }
+
+      list.innerHTML = wellDesc.slice(0, 14).map(w => {
+        const ctl = w.ctl != null ? Number(w.ctl) : null;
+        const atl = w.atl != null ? Number(w.atl) : null;
+        const tsb = (ctl != null && atl != null) ? (ctl - atl) : null;
+        const tsbColor = tsb == null ? 'var(--ink-3)' : (tsb >= -10 ? 'var(--good)' : tsb >= -22 ? 'var(--warn)' : 'var(--bad)');
+        return `
+          <div class="well-row">
+            <div class="mono" style="font-weight:700;">${esc(w.date || '')}</div>
+            <div class="num-right" style="color:var(--ink-2);">${w.resting_hr ?? '-'}</div>
+            <div class="num-right">${ctl != null ? ctl.toFixed(1) : '-'}</div>
+            <div class="num-right" style="color:var(--ink-2);">${atl != null ? atl.toFixed(1) : '-'}</div>
+            <div class="num-right" style="color:${tsbColor};">${tsb != null ? (tsb >= 0 ? '+' : '') + tsb.toFixed(1) : '-'}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function formatRelativeSync(iso) {
+      if (!iso) return 'Live JSON loaded';
+      const diffMin = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+      if (isNaN(diffMin)) return 'Live JSON loaded';
+      if (diffMin < 2) return 'Synced just now';
+      if (diffMin < 60) return `Synced ${diffMin}m ago`;
+      const hrs = Math.round(diffMin / 60);
+      if (hrs < 24) return `Synced ${hrs}h ago`;
+      return `Synced ${Math.round(hrs / 24)}d ago`;
+    }
+
+    async function loadData(isManual = false) {
+      const btn = document.getElementById('refreshBtn');
+      const dot = document.getElementById('syncDot');
+      btn.classList.add('spinning');
+      const qs = '?t=' + Date.now();
+
+      try {
+        const [aRes, wRes, mRes] = await Promise.all([
+          fetch('./data/activities.json' + qs),
+          fetch('./data/wellness.json' + qs),
+          fetch('./data/meta.json' + qs).catch(() => null)
+        ]);
+        if (aRes.ok) activities = await aRes.json();
+        if (wRes.ok) wellness = await wRes.json();
+
+        let statusText = 'Live JSON loaded';
+        if (mRes && mRes.ok) {
+          const meta = await mRes.json();
+          statusText = formatRelativeSync(meta.updated_at);
+        }
+        dot.className = 'pulse-dot live';
+        document.getElementById('syncStatus').textContent = statusText;
+        if (isManual) showToast('Training data refreshed');
+      } catch {
+        dot.className = 'pulse-dot err';
+        document.getElementById('syncStatus').textContent = 'Offline · Cached view';
+        if (isManual) showToast('Could not reach live JSON');
+      } finally {
+        setTimeout(() => btn.classList.remove('spinning'), 350);
+      }
+
+      renderKPIs();
+      renderSchedule();
+      renderActivities();
+      renderTrends();
+    }
+
+    // Tabs
+    document.querySelectorAll('.dock button').forEach(btn => {
+      btn.onclick = () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.dock button').forEach(b => b.classList.toggle('active', b === btn));
+        ['today', 'week', 'fitness', 'brief'].forEach(id => {
+          document.getElementById('tab-' + id).classList.toggle('hidden', id !== tab);
+        });
+      };
+    });
+
+    // Race Mode Toggle
+    document.getElementById('mode703').onclick = () => {
+      raceMode = '70.3';
+      localStorage.setItem(STORAGE_MODE, raceMode);
+      updateCountdown();
+      renderKPIs();
+    };
+    document.getElementById('mode1406').onclick = () => {
+      raceMode = '140.6';
+      localStorage.setItem(STORAGE_MODE, raceMode);
+      updateCountdown();
+      renderKPIs();
+    };
+
+    // Weight Modal
+    const weightModal = document.getElementById('weightModal');
+    const weightInput = document.getElementById('weightInput');
+    document.getElementById('logWeightBtn').onclick = () => {
+      weightInput.value = localStorage.getItem(STORAGE_WEIGHT) || '';
+      weightModal.classList.remove('hidden');
+      setTimeout(() => weightInput.focus(), 40);
+    };
+    document.getElementById('closeWeightBtn').onclick = () => weightModal.classList.add('hidden');
+    weightModal.onclick = e => { if (e.target === weightModal) weightModal.classList.add('hidden'); };
+    document.getElementById('saveWeightBtn').onclick = () => {
+      const val = parseFloat(weightInput.value);
+      if (isNaN(val) || val < 40 || val > 150) {
+        showToast('Enter a valid weight in kg');
+        return;
+      }
+      localStorage.setItem(STORAGE_WEIGHT, val.toFixed(1));
+      weightModal.classList.add('hidden');
+      renderKPIs();
+      showToast(`Saved ${val.toFixed(1)} kg`);
+    };
+
+    // Reset Week Checks
+    document.getElementById('resetChecksBtn').onclick = () => {
+      localStorage.removeItem(STORAGE_CHECKS);
+      renderSchedule();
+      showToast('Weekly checkmarks cleared');
+    };
+
+    // Refresh & Copy Brief
+    document.getElementById('refreshBtn').onclick = () => loadData(true);
+    document.getElementById('copyBriefBtn').onclick = async () => {
+      const ta = document.getElementById('briefText');
+      try {
+        await navigator.clipboard.writeText(ta.value);
+      } catch {
+        ta.select();
+        document.execCommand('copy');
+      }
+      showToast('Coach brief copied to clipboard');
+    };
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    updateCountdown();
+    loadData(false);
+  </script>
+</body>
+</html>
