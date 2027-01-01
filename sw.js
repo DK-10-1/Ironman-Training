@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ironman-training-v2'; // Change v2 -> v3 anytime you make big app updates
+const CACHE_NAME = 'ironman-training-v3'; // Change v2 -> v3 anytime you make big app updates
 const APP_SHELL = [
   './',
   './index.html',
