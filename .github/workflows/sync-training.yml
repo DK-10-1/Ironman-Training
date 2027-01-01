@@ -3,7 +3,7 @@ name: Sync Training Data from Intervals.icu
 on:
   schedule:
     - cron: '0 */6 * * *' # Runs automatically every 6 hours
-  workflow_dispatch:       # Lets you trigger a sync manually anytime
+  workflow_dispatch:       # Manual trigger anytime
 
 permissions:
   contents: write
@@ -15,74 +15,354 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch and sanitize last 28 days
+      - name: Fetch 365d telemetry & compute performance analytics
         env:
           ATHLETE_ID: ${{ secrets.INTERVALS_ATHLETE_ID }}
           API_KEY: ${{ secrets.INTERVALS_API_KEY }}
         run: |
-          mkdir -p data
-          ATHLETE_ID=$(printf '%s' "$ATHLETE_ID" | tr -d '[:space:]')
-          API_KEY=$(printf '%s' "$API_KEY" | tr -d '[:space:]')
+          python3 - << 'PY'
+          import base64
+          import json
+          import os
+          import sys
+          import urllib.error
+          import urllib.request
+          from datetime import datetime, timedelta, timezone
 
-          if [ -z "$API_KEY" ]; then
-            echo "ERROR: INTERVALS_API_KEY secret is empty or missing."
-            exit 1
-          fi
-          if [ -z "$ATHLETE_ID" ]; then
-            ATHLETE_ID="0"
-          fi
+          athlete_id = (os.environ.get("ATHLETE_ID") or "0").strip() or "0"
+          api_key = (os.environ.get("API_KEY") or "").strip()
+          if not api_key:
+              print("ERROR: INTERVALS_API_KEY secret is empty or missing.")
+              sys.exit(1)
 
-          NEWEST=$(date -u +%Y-%m-%d)
-          OLDEST=$(date -u -d "28 days ago" +%Y-%m-%d)
+          now_utc = datetime.now(timezone.utc)
+          newest = now_utc.strftime("%Y-%m-%d")
+          oldest = (now_utc - timedelta(days=365)).strftime("%Y-%m-%d")
 
-          # 1. Fetch activities and verify HTTP 200
-          ACT_CODE=$(curl -sS -o /tmp/raw_activities.json -w "%{http_code}" \
-            -u "API_KEY:${API_KEY}" \
-            "https://intervals.icu/api/v1/athlete/${ATHLETE_ID}/activities?oldest=${OLDEST}&newest=${NEWEST}")
-          echo "Activities HTTP status: ${ACT_CODE}"
-          if [ "$ACT_CODE" != "200" ]; then
-            echo "Activities API failed:"
-            cat /tmp/raw_activities.json
-            exit 1
-          fi
+          auth = base64.b64encode(f"API_KEY:{api_key}".encode()).decode()
+          headers = {
+              "Authorization": f"Basic {auth}",
+              "User-Agent": "TaupoEnduranceOS/2.0",
+              "Accept": "application/json",
+          }
 
-          jq '[.[] | {
-            date: (.start_date_local // "" | .[0:10]),
-            type: .type,
-            name: .name,
-            minutes: ((.moving_time // 0) / 60 | round),
-            distance_km: (((.distance // 0) / 1000) * 100 | round / 100),
-            avg_hr: .average_heartrate,
-            avg_watts: .icu_average_watts,
-            load: .icu_training_load
-          }]' /tmp/raw_activities.json > data/activities.json
+          def fetch_json(url, label):
+              req = urllib.request.Request(url, headers=headers)
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as resp:
+                      status = resp.getcode()
+                      print(f"{label} HTTP status: {status}")
+                      return json.loads(resp.read().decode("utf-8"))
+              except urllib.error.HTTPError as e:
+                  body = e.read().decode("utf-8", errors="replace")
+                  print(f"{label} API failed ({e.code}): {body[:400]}")
+                  sys.exit(1)
 
-          # 2. Fetch wellness and verify HTTP 200
-          WELL_CODE=$(curl -sS -o /tmp/raw_wellness.json -w "%{http_code}" \
-            -u "API_KEY:${API_KEY}" \
-            "https://intervals.icu/api/v1/athlete/${ATHLETE_ID}/wellness?oldest=${OLDEST}&newest=${NEWEST}")
-          echo "Wellness HTTP status: ${WELL_CODE}"
-          if [ "$WELL_CODE" != "200" ]; then
-            echo "Wellness API failed:"
-            cat /tmp/raw_wellness.json
-            exit 1
-          fi
+          raw_acts = fetch_json(
+              f"https://intervals.icu/api/v1/athlete/{athlete_id}/activities?oldest={oldest}&newest={newest}",
+              "Activities",
+          )
+          raw_well = fetch_json(
+              f"https://intervals.icu/api/v1/athlete/{athlete_id}/wellness?oldest={oldest}&newest={newest}",
+              "Wellness",
+          )
 
-          jq '[.[] | {
-            date: .id,
-            weight: .weight,
-            resting_hr: .restingHR,
-            ctl: .ctl,
-            atl: .atl
-          }]' /tmp/raw_wellness.json > data/wellness.json
+          def norm_sport(raw_type):
+              t = (raw_type or "").lower()
+              if any(k in t for k in ("ride", "bike", "cycl")):
+                  return "Bike"
+              if "run" in t:
+                  return "Run"
+              if "swim" in t:
+                  return "Swim"
+              if "golf" in t:
+                  return "Golf"
+              if "box" in t:
+                  return "Boxing"
+              return "Gym"
 
-          echo "Synced $(jq length data/activities.json) activities and $(jq length data/wellness.json) wellness days."
-          echo "{\"updated_at\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}" > data/meta.json
+          activities = []
+          for a in raw_acts:
+              if not isinstance(a, dict) or not a.get("start_date_local"):
+                  continue
+              date_str = str(a["start_date_local"])[:10]
+              sport_raw = a.get("type") or ""
+              sport = norm_sport(sport_raw)
+              moving_sec = a.get("moving_time") or 0
+              mins = int(round(moving_sec / 60.0))
+              dist_km = round((a.get("distance") or 0) / 1000.0, 2)
+              avg_hr = a.get("average_heartrate")
+              avg_watts = a.get("icu_average_watts")
+              np_watts = a.get("icu_weighted_avg_watts") or avg_watts
+              avg_speed = a.get("average_speed")  # m/s
+
+              # Aerobic Efficiency (EF)
+              ef = a.get("icu_efficiency_factor")
+              if isinstance(ef, (int, float)) and ef > 0:
+                  ef = round(float(ef), 2)
+              elif avg_hr and avg_hr > 0:
+                  if sport == "Bike" and np_watts and np_watts > 0:
+                      ef = round(float(np_watts) / float(avg_hr), 2)
+                  elif sport == "Run" and avg_speed and avg_speed > 0:
+                      ef = round((float(avg_speed) * 60.0) / float(avg_hr), 2)
+                  else:
+                      ef = None
+              else:
+                  ef = None
+
+              raw_hr_z = a.get("icu_hr_zone_times")
+              hr_zones = [int(x or 0) for x in raw_hr_z] if isinstance(raw_hr_z, list) else []
+
+              gear_obj = a.get("gear")
+              gear_name = None
+              if isinstance(gear_obj, dict):
+                  gear_name = gear_obj.get("name") or gear_obj.get("id")
+              elif isinstance(a.get("gear_id"), str) and a.get("gear_id"):
+                  gear_name = a.get("gear_id")
+
+              activities.append({
+                  "id": a.get("id"),
+                  "date": date_str,
+                  "type": sport_raw,
+                  "sport": sport,
+                  "name": a.get("name") or sport_raw,
+                  "minutes": mins,
+                  "distance_km": dist_km,
+                  "avg_hr": round(float(avg_hr), 1) if avg_hr else None,
+                  "avg_watts": round(float(avg_watts), 1) if avg_watts else None,
+                  "np_watts": round(float(np_watts), 1) if np_watts else None,
+                  "avg_speed": round(float(avg_speed), 3) if avg_speed else None,
+                  "ef": ef,
+                  "load": round(float(a["icu_training_load"]), 1) if a.get("icu_training_load") is not None else None,
+                  "hr_zones": hr_zones,
+                  "gear": gear_name,
+                  "rpe": a.get("icu_rpe"),
+                  "feel": a.get("feel"),
+              })
+
+          # Newest first
+          activities.sort(key=lambda x: (x["date"], str(x.get("id") or "")), reverse=True)
+
+          # Sanitize wellness & compute 7-day EMA weight
+          raw_well_sorted = sorted(
+              [w for w in raw_well if isinstance(w, dict) and w.get("id")],
+              key=lambda x: str(x["id"]),
+          )
+          wellness = []
+          weight_ema = None
+          alpha = 2.0 / (7.0 + 1.0)
+
+          for w in raw_well_sorted:
+              wt = w.get("weight")
+              if isinstance(wt, (int, float)) and wt > 0:
+                  wt = round(float(wt), 2)
+                  weight_ema = wt if weight_ema is None else round(alpha * wt + (1.0 - alpha) * weight_ema, 2)
+              else:
+                  wt = None
+
+              sleep_secs = w.get("sleepSecs")
+              sleep_hrs = round(float(sleep_secs) / 3600.0, 2) if isinstance(sleep_secs, (int, float)) and sleep_secs > 0 else None
+
+              ctl = round(float(w["ctl"]), 2) if w.get("ctl") is not None else None
+              atl = round(float(w["atl"]), 2) if w.get("atl") is not None else None
+              tsb = round(ctl - atl, 2) if (ctl is not None and atl is not None) else None
+
+              wellness.append({
+                  "date": str(w["id"]),
+                  "weight": wt,
+                  "weight_ema": weight_ema,
+                  "resting_hr": w.get("restingHR"),
+                  "hrv": round(float(w["hrv"]), 1) if w.get("hrv") is not None else None,
+                  "sleep_hrs": sleep_hrs,
+                  "sleep_score": w.get("sleepScore"),
+                  "ctl": ctl,
+                  "atl": atl,
+                  "tsb": tsb,
+              })
+
+          # --- Analytics & Auto-Regulation Engine ---
+          cutoff_7 = (now_utc - timedelta(days=6)).strftime("%Y-%m-%d")
+          cutoff_14 = (now_utc - timedelta(days=13)).strftime("%Y-%m-%d")
+          cutoff_28 = (now_utc - timedelta(days=27)).strftime("%Y-%m-%d")
+
+          acts_7 = [a for a in activities if a["date"] >= cutoff_7]
+          acts_prev_7 = [a for a in activities if cutoff_14 <= a["date"] < cutoff_7]
+          acts_28 = [a for a in activities if a["date"] >= cutoff_28]
+
+          # Ramp rate (endurance + total minutes)
+          mins_7 = sum(a["minutes"] for a in acts_7)
+          mins_prev_7 = sum(a["minutes"] for a in acts_prev_7)
+          end_types = {"Bike", "Run", "Swim"}
+          end_mins_7 = sum(a["minutes"] for a in acts_7 if a["sport"] in end_types)
+          end_mins_prev_7 = sum(a["minutes"] for a in acts_prev_7 if a["sport"] in end_types)
+          ramp_pct = round(((end_mins_7 - end_mins_prev_7) / end_mins_prev_7) * 100.0, 1) if end_mins_prev_7 >= 60 else None
+          ramp_warning = bool(ramp_pct is not None and ramp_pct > 15.0 and end_mins_7 >= 240)
+
+          # HR Zone aggregation (collapse into 5 buckets: Z1..Z5+)
+          def sum_zones(act_list):
+              buckets = [0, 0, 0, 0, 0]
+              for a in act_list:
+                  zs = a.get("hr_zones") or []
+                  for i, sec in enumerate(zs):
+                      idx = min(i, 4)
+                      buckets[idx] += int(sec or 0)
+              total = sum(buckets)
+              return {
+                  "minutes": [round(s / 60.0, 1) for s in buckets],
+                  "pct": [round((s / total) * 100.0, 1) if total > 0 else 0.0 for s in buckets],
+                  "total_minutes": round(total / 60.0, 1),
+              }
+
+          zones_7d = sum_zones(acts_7)
+          zones_28d = sum_zones(acts_28)
+
+          # Aerobic Efficiency trends (steady sessions >= 20 min)
+          ef_run = [
+              {"date": a["date"], "ef": a["ef"], "avg_hr": a["avg_hr"], "minutes": a["minutes"], "name": a["name"]}
+              for a in reversed(activities)
+              if a["sport"] == "Run" and a["ef"] is not None and a["minutes"] >= 20
+          ][-30:]
+          ef_bike = [
+              {"date": a["date"], "ef": a["ef"], "avg_hr": a["avg_hr"], "minutes": a["minutes"], "name": a["name"]}
+              for a in reversed(activities)
+              if a["sport"] == "Bike" and a["ef"] is not None and a["minutes"] >= 20
+          ][-30:]
+
+          # Gear mileage tracker
+          gear_map = {}
+          for a in activities:
+              g = a.get("gear")
+              if g and a["distance_km"] > 0:
+                  entry = gear_map.setdefault(g, {"name": g, "distance_km": 0.0, "sessions": 0, "sport": a["sport"]})
+                  entry["distance_km"] = round(entry["distance_km"] + a["distance_km"], 1)
+                  entry["sessions"] += 1
+          gear_totals = sorted(gear_map.values(), key=lambda x: x["distance_km"], reverse=True)
+
+          # Readiness & Auto-Regulation
+          well_recent = [w for w in wellness if w["date"] >= cutoff_28]
+          latest_w = next((w for w in reversed(wellness) if w["ctl"] is not None or w["resting_hr"] is not None), None)
+          rhr_vals = [w["resting_hr"] for w in well_recent if isinstance(w.get("resting_hr"), (int, float))]
+          rhr_base = round(sum(rhr_vals) / len(rhr_vals), 1) if rhr_vals else None
+          rhr_latest = latest_w["resting_hr"] if latest_w else None
+          rhr_drift = round(rhr_latest - rhr_base, 1) if (rhr_latest is not None and rhr_base is not None) else None
+
+          hrv_vals = [w["hrv"] for w in well_recent if isinstance(w.get("hrv"), (int, float))]
+          hrv_base = round(sum(hrv_vals) / len(hrv_vals), 1) if hrv_vals else None
+          hrv_latest = next((w["hrv"] for w in reversed(well_recent) if w.get("hrv") is not None), None)
+
+          sleep_7 = [w["sleep_hrs"] for w in wellness if w["date"] >= cutoff_7 and w.get("sleep_hrs") is not None]
+          sleep_avg_7 = round(sum(sleep_7) / len(sleep_7), 2) if sleep_7 else None
+          sleep_latest = sleep_7[-1] if sleep_7 else None
+
+          ctl_val = latest_w["ctl"] if latest_w else None
+          atl_val = latest_w["atl"] if latest_w else None
+          tsb_val = latest_w["tsb"] if latest_w else None
+
+          flags = []
+          score = 100
+          if tsb_val is not None and tsb_val < -22:
+              score -= 35
+              flags.append(f"Deep fatigue (TSB {tsb_val:+.1f})")
+          elif tsb_val is not None and tsb_val < -12:
+              score -= 15
+              flags.append(f"Productive overload (TSB {tsb_val:+.1f})")
+          if rhr_drift is not None and rhr_drift >= 4.0:
+              score -= 25
+              flags.append(f"RHR elevated +{rhr_drift:.1f} bpm vs 28d baseline")
+          elif rhr_drift is not None and rhr_drift >= 2.5:
+              score -= 10
+              flags.append(f"RHR slightly up +{rhr_drift:.1f} bpm")
+          if sleep_avg_7 is not None and sleep_avg_7 < 6.5:
+              score -= 20
+              flags.append(f"Low 7d sleep avg ({sleep_avg_7:.1f}h)")
+          if ramp_warning:
+              score -= 15
+              flags.append(f"Endurance volume jumped +{ramp_pct}% WoW")
+
+          score = max(10, min(100, score))
+          if score >= 80:
+              r_status, r_label = "green", "Green Light"
+              directive = "Systems primed. Execute today's planned intensity and hit full prescribed sets."
+          elif score >= 58:
+              r_status, r_label = "amber", "Moderate Load"
+              directive = "Accumulating fatigue. Hold strict Zone 2 on aerobic sessions, prioritize protein & carbs, and trim 1 accessory set if legs feel heavy."
+          else:
+              r_status, r_label = "red", "Auto-Regulate"
+              directive = "High physiological strain detected. Convert any threshold/tempo work to easy Zone 2, protect sleep tonight, and extend sauna/mobility."
+
+          # Weekly Digest string
+          by_sport = {}
+          for a in acts_7:
+              by_sport[a["sport"]] = by_sport.get(a["sport"], 0) + a["minutes"]
+          split_str = " · ".join(f"{k} {v/60:.1f}h" for k, v in sorted(by_sport.items(), key=lambda kv: -kv[1])) or "None"
+          z2_pct = zones_7d["pct"][1] if len(zones_7d["pct"]) > 1 else 0.0
+
+          digest_lines = [
+              f"TAUPŌ 2028 — WEEKLY PERFORMANCE DIGEST ({cutoff_7} to {newest})",
+              f"Readiness: {r_label} ({score}/100) — {directive}",
+              f"Volume: {mins_7/60:.1f}h total ({end_mins_7/60:.1f}h endurance) across {len(acts_7)} sessions",
+              f"Split: {split_str}",
+              f"Zone 2 share (7d): {z2_pct}% | Ramp WoW: {f'{ramp_pct:+.1f}%' if ramp_pct is not None else 'N/A'}",
+              f"Load: CTL {ctl_val if ctl_val is not None else '-'} | ATL {atl_val if atl_val is not None else '-'} | TSB {f'{tsb_val:+.1f}' if tsb_val is not None else '-'} | RHR {rhr_latest or '-'} bpm (base {rhr_base or '-'})",
+          ]
+          if flags:
+              digest_lines.append("Flags: " + "; ".join(flags))
+
+          analytics = {
+              "generated_at": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "readiness": {
+                  "score": score,
+                  "status": r_status,
+                  "label": r_label,
+                  "directive": directive,
+                  "flags": flags,
+                  "ctl": ctl_val,
+                  "atl": atl_val,
+                  "tsb": tsb_val,
+                  "rhr_latest": rhr_latest,
+                  "rhr_baseline_28d": rhr_base,
+                  "rhr_drift": rhr_drift,
+                  "hrv_latest": hrv_latest,
+                  "hrv_baseline_28d": hrv_base,
+                  "sleep_latest_hrs": sleep_latest,
+                  "sleep_avg_7d_hrs": sleep_avg_7,
+              },
+              "ramp": {
+                  "total_7d_mins": mins_7,
+                  "total_prev_7d_mins": mins_prev_7,
+                  "endurance_7d_mins": end_mins_7,
+                  "endurance_prev_7d_mins": end_mins_prev_7,
+                  "endurance_ramp_pct": ramp_pct,
+                  "warning": ramp_warning,
+              },
+              "zones_7d": zones_7d,
+              "zones_28d": zones_28d,
+              "ef_trends": {"run": ef_run, "bike": ef_bike},
+              "gear_totals": gear_totals,
+              "weekly_digest": "\n".join(digest_lines),
+          }
+
+          os.makedirs("data", exist_ok=True)
+          with open("data/activities.json", "w", encoding="utf-8") as f:
+              json.dump(activities, f, indent=2)
+          with open("data/wellness.json", "w", encoding="utf-8") as f:
+              json.dump(wellness, f, indent=2)
+          with open("data/analytics.json", "w", encoding="utf-8") as f:
+              json.dump(analytics, f, indent=2)
+          with open("data/meta.json", "w", encoding="utf-8") as f:
+              json.dump({
+                  "updated_at": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                  "activities_count": len(activities),
+                  "wellness_days": len(wellness),
+              }, f, indent=2)
+
+          print(f"Synced {len(activities)} activities (365d), {len(wellness)} wellness days, and computed analytics.json.")
+          PY
 
       - name: Commit updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/
-          git diff --staged --quiet || git commit -m "Update training data"
+          git diff --staged --quiet || git commit -m "Update 365d training data & analytics"
           git push
