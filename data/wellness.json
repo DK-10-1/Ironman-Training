@@ -1138,5 +1138,17 @@
     "ctl": 21.24,
     "atl": 39.3,
     "tsb": -18.06
+  },
+  {
+    "date": "2027-01-02",
+    "weight": null,
+    "weight_ema": 86.19,
+    "resting_hr": 53,
+    "hrv": 44.0,
+    "sleep_hrs": 6.12,
+    "sleep_score": 60.0,
+    "ctl": 22.1,
+    "atl": 41.79,
+    "tsb": -19.69
   }
 ]

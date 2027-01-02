@@ -1,5 +1,32 @@
 [
   {
+    "id": "i231023413",
+    "date": "2027-01-02",
+    "type": "Run",
+    "sport": "Run",
+    "name": "Auckland Running",
+    "minutes": 31,
+    "distance_km": 5.02,
+    "avg_hr": 157.0,
+    "avg_watts": null,
+    "np_watts": null,
+    "avg_speed": 2.714,
+    "ef": 1.04,
+    "load": 58.0,
+    "hr_zones": [
+      53,
+      70,
+      111,
+      336,
+      232,
+      332,
+      712
+    ],
+    "gear": null,
+    "rpe": 3,
+    "feel": 1
+  },
+  {
     "id": "i230547631",
     "date": "2027-01-01",
     "type": "WeightTraining",

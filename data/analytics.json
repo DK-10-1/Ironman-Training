@@ -1,66 +1,66 @@
 {
-  "generated_at": "2027-01-01T23:11:47Z",
+  "generated_at": "2027-01-02T04:38:22Z",
   "readiness": {
     "score": 65,
     "status": "amber",
     "label": "Moderate Load",
     "directive": "Accumulating fatigue. Hold strict Zone 2 on aerobic sessions, prioritize protein & carbs, and trim 1 accessory set if legs feel heavy.",
     "flags": [
-      "Productive overload (TSB -18.1)",
-      "Low 7d sleep avg (6.1h)"
+      "Productive overload (TSB -19.7)",
+      "Low 7d sleep avg (6.2h)"
     ],
-    "ctl": 21.24,
-    "atl": 39.3,
-    "tsb": -18.06,
-    "rhr_latest": 55,
-    "rhr_baseline_28d": 53.2,
-    "rhr_drift": 1.8,
-    "hrv_latest": 48.0,
-    "hrv_baseline_28d": 45.5,
-    "sleep_latest_hrs": 5.38,
-    "sleep_avg_7d_hrs": 6.08
+    "ctl": 22.1,
+    "atl": 41.79,
+    "tsb": -19.69,
+    "rhr_latest": 53,
+    "rhr_baseline_28d": 53.3,
+    "rhr_drift": -0.3,
+    "hrv_latest": 44.0,
+    "hrv_baseline_28d": 45.2,
+    "sleep_latest_hrs": 6.12,
+    "sleep_avg_7d_hrs": 6.21
   },
   "ramp": {
-    "total_7d_mins": 400,
-    "total_prev_7d_mins": 122,
-    "endurance_7d_mins": 163,
-    "endurance_prev_7d_mins": 122,
-    "endurance_ramp_pct": 33.6,
+    "total_7d_mins": 386,
+    "total_prev_7d_mins": 167,
+    "endurance_7d_mins": 149,
+    "endurance_prev_7d_mins": 167,
+    "endurance_ramp_pct": -10.8,
     "warning": false
   },
   "zones_7d": {
     "minutes": [
-      234.8,
-      13.7,
-      18.3,
-      27.5,
-      104.3
+      234.5,
+      14.3,
+      19.5,
+      31.3,
+      84.5
     ],
     "pct": [
-      58.9,
-      3.4,
-      4.6,
-      6.9,
-      26.2
+      61.1,
+      3.7,
+      5.1,
+      8.1,
+      22.0
     ],
-    "total_minutes": 398.6
+    "total_minutes": 384.1
   },
   "zones_28d": {
     "minutes": [
-      261.1,
-      17.7,
-      24.6,
-      45.8,
-      171.3
+      262.0,
+      18.9,
+      26.5,
+      51.4,
+      192.5
     ],
     "pct": [
-      50.2,
+      47.5,
       3.4,
-      4.7,
-      8.8,
-      32.9
+      4.8,
+      9.3,
+      34.9
     ],
-    "total_minutes": 520.5
+    "total_minutes": 551.3
   },
   "ef_trends": {
     "run": [
@@ -217,6 +217,13 @@
         "avg_hr": 155.0,
         "minutes": 32,
         "name": "Auckland Running"
+      },
+      {
+        "date": "2027-01-02",
+        "ef": 1.04,
+        "avg_hr": 157.0,
+        "minutes": 31,
+        "name": "Auckland Running"
       }
     ],
     "bike": [
@@ -272,5 +279,5 @@
     ]
   },
   "gear_totals": [],
-  "weekly_digest": "TAUP\u014c 2028 \u2014 WEEKLY PERFORMANCE DIGEST (2026-12-26 to 2027-01-01)\nReadiness: Moderate Load (65/100) \u2014 Accumulating fatigue. Hold strict Zone 2 on aerobic sessions, prioritize protein & carbs, and trim 1 accessory set if legs feel heavy.\nVolume: 6.7h total (2.7h endurance) across 7 sessions\nSplit: Run 2.7h \u00b7 Golf 2.5h \u00b7 Gym 1.4h\nZone 2 share (7d): 3.4% | Ramp WoW: +33.6%\nLoad: CTL 21.24 | ATL 39.3 | TSB -18.1 | RHR 55 bpm (base 53.2)\nFlags: Productive overload (TSB -18.1); Low 7d sleep avg (6.1h)"
+  "weekly_digest": "TAUP\u014c 2028 \u2014 WEEKLY PERFORMANCE DIGEST (2026-12-27 to 2027-01-02)\nReadiness: Moderate Load (65/100) \u2014 Accumulating fatigue. Hold strict Zone 2 on aerobic sessions, prioritize protein & carbs, and trim 1 accessory set if legs feel heavy.\nVolume: 6.4h total (2.5h endurance) across 7 sessions\nSplit: Golf 2.5h \u00b7 Run 2.5h \u00b7 Gym 1.4h\nZone 2 share (7d): 3.7% | Ramp WoW: -10.8%\nLoad: CTL 22.1 | ATL 41.79 | TSB -19.7 | RHR 53 bpm (base 53.3)\nFlags: Productive overload (TSB -19.7); Low 7d sleep avg (6.2h)"
 }
